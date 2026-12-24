@@ -3,6 +3,7 @@
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { track } from "@/lib/analytics";
 import { copyText } from "@/lib/toast";
 
 import { Button, type ButtonProps, IconButton } from "./button";
@@ -12,9 +13,16 @@ export function CopyButton({
   text,
   label,
   message,
+  event,
   children,
   ...props
-}: { text: string; label: string; message: string } & Omit<ButtonProps, "onClick">) {
+}: {
+  text: string;
+  label: string;
+  message: string;
+  /** Counted in analytics when given. */
+  event?: "email_copy";
+} & Omit<ButtonProps, "onClick">) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -23,7 +31,10 @@ export function CopyButton({
     return () => clearTimeout(timer);
   }, [copied]);
 
-  const copy = async () => setCopied(await copyText(text, message));
+  const copy = async () => {
+    setCopied(await copyText(text, message));
+    if (event) track(event);
+  };
   const Icon = copied ? Check : Copy;
   const icon = <Icon aria-hidden className="size-4" strokeWidth={1.5} />;
 

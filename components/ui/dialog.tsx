@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * A modal on the native dialog element. The browser traps focus, closes it on Esc and returns
- * focus to where it was. `placement` is a centred panel or a full-screen sheet.
+ * focus to where it was. An element with `data-autofocus` gets the focus first.
  */
 export function Dialog({
   open,
@@ -30,6 +30,7 @@ export function Dialog({
     if (!dialog || !open) return;
     const opener = document.activeElement;
     dialog.showModal();
+    dialog.querySelector<HTMLElement>("[data-autofocus]")?.focus();
     document.documentElement.style.overflow = "hidden";
     return () => {
       dialog.close();
@@ -49,9 +50,9 @@ export function Dialog({
       }}
       onClick={(event) => event.target === ref.current && onClose()}
       className={cn(
-        "backdrop:bg-black/60 bg-surface text-ink",
+        "bg-surface text-ink backdrop:bg-[rgb(0_0_0/0.6)]",
         placement === "center" &&
-          "m-auto w-[min(40rem,calc(100vw-2.5rem))] animate-pop rounded-lg border border-line-strong shadow-float",
+          "m-auto w-[min(40rem,calc(100vw-2.5rem))] animate-pop rounded-lg border border-line-strong bg-surface shadow-float",
         placement === "sheet" && "m-0 h-dvh max-h-none w-screen max-w-none animate-fade bg-canvas",
         className,
       )}
