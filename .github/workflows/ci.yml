@@ -54,3 +54,14 @@ jobs:
       - run: ruff format --check .
       - run: mypy --strict api/_core
       - run: pytest --cov=api/_core
+
+  container:
+    name: API container
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t portfolio-api .
+      - run: docker run --detach --name api --publish 8000:8000 portfolio-api
+      - run: curl --fail --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8000/api/projects
+      - run: docker logs api
+        if: always()

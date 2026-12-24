@@ -1,0 +1,6 @@
+# Only the API goes into the image.
+*
+!requirements.txt
+!api
+!content
+**/__pycache__
