@@ -1,0 +1,17 @@
+## The problem
+
+- A visitor fills a cart, then signs in to an account that already has one.
+- Both carts can hold the same product in the same size.
+
+## The rules
+
+- Same variant in both carts: add the quantities.
+- Only in the guest cart: move the item over.
+- One transaction, so a failure leaves both carts as they were.
+
+<Code id="balmoral-merge-cart" />
+
+## Snapshots at checkout
+
+- Each order item is saved as it was at purchase time.
+- Later changes to the catalogue never rewrite an old order.

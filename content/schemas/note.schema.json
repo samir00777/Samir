@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "description": "A write-up. The text itself is content/notes/<slug>.mdx.",
+  "properties": {
+    "slug": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Slug",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "summary": {
+      "maxLength": 155,
+      "minLength": 20,
+      "title": "Summary",
+      "type": "string"
+    },
+    "draft": {
+      "default": true,
+      "title": "Draft",
+      "type": "boolean"
+    },
+    "published_on": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Published On"
+    }
+  },
+  "required": [
+    "slug",
+    "title",
+    "summary"
+  ],
+  "title": "Note",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

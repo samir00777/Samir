@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
-import type { CodeExcerpt, Project } from "../types/content";
+import type { CodeExcerpt, Note, Project } from "../types/content";
 import { highlightAll, outputFile } from "./highlight-code";
 
 const root = path.join(import.meta.dirname, "..");
@@ -29,7 +29,7 @@ const schemaFiles = (await readdir(path.join(content, "schemas"))).sort();
 for (const schemaFile of schemaFiles) {
   const name = schemaFile.replace(".schema.json", "");
   ajv.removeSchema();
-  if (name !== "project") await checkSchema(name, `${name}.json`);
+  if (name !== "project" && name !== "note") await checkSchema(name, `${name}.json`);
 }
 
 const projectFiles = (await readdir(path.join(content, "projects"))).sort();
@@ -47,6 +47,15 @@ for (const file of projectFiles.filter((name) => name.endsWith(".json"))) {
   for (const { src } of project.screenshots) {
     if (!existsSync(path.join(root, "public", src))) problems.push(`${file}: missing image ${src}`);
   }
+}
+
+const noteFiles = await readdir(path.join(content, "notes"));
+for (const file of noteFiles.filter((name) => name.endsWith(".json"))) {
+  ajv.removeSchema();
+  await checkSchema("note", `notes/${file}`);
+  const { slug } = await readJson<Note>(`notes/${file}`);
+  if (slug !== file.replace(".json", "")) problems.push(`${file}: slug is not the file name`);
+  if (!noteFiles.includes(`${slug}.mdx`)) problems.push(`${file}: no .mdx file beside it`);
 }
 
 for (const excerpt of await readJson<CodeExcerpt[]>("code.json")) {

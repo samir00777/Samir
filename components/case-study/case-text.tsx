@@ -47,29 +47,34 @@ function Architecture({ project }: { project: Project }) {
   );
 }
 
-/** How the text of a case study is set. */
+/** How long texts are set: case studies and notes. */
+export const textComponents: MDXComponents = {
+  h2: Heading,
+  p: (props) => <p className="mt-5 prose-width text-muted" {...props} />,
+  strong: (props) => <strong className="font-semibold text-ink" {...props} />,
+  ul: (props) => <ul className="mt-6 flex prose-width flex-col gap-3 text-muted" {...props} />,
+  li: (props) => (
+    <li
+      className="relative pl-6 before:absolute before:top-[0.8rem] before:left-0 before:h-px before:w-3 before:bg-yellow-text"
+      {...props}
+    />
+  ),
+  code: (props) => (
+    <code
+      className="rounded-[4px] bg-surface-3 px-1.5 py-0.5 font-mono text-[0.85em] wrap-anywhere text-ink"
+      {...props}
+    />
+  ),
+  Code: ({ id }: { id: string }) => <CodeWindow excerpts={[getExcerpt(id)]} className="my-8" />,
+  Receipt: (receipt: ReceiptData) => <Receipt receipt={receipt} />,
+};
+
+/** A case study can also place the parts that come from its project file. */
 export function caseTextComponents(project: Project): MDXComponents {
   return {
-    h2: Heading,
-    p: (props) => <p className="mt-5 prose-width text-muted" {...props} />,
-    strong: (props) => <strong className="font-semibold text-ink" {...props} />,
-    ul: (props) => <ul className="mt-6 flex prose-width flex-col gap-3 text-muted" {...props} />,
-    li: (props) => (
-      <li
-        className="relative pl-6 before:absolute before:top-[0.8rem] before:left-0 before:h-px before:w-3 before:bg-yellow-text"
-        {...props}
-      />
-    ),
-    code: (props) => (
-      <code
-        className="rounded-[4px] bg-surface-3 px-1.5 py-0.5 font-mono text-[0.85em] wrap-anywhere text-ink"
-        {...props}
-      />
-    ),
+    ...textComponents,
     ArchitectureDiagram: () => <Architecture project={project} />,
     Screenshots: () => <Screenshots project={project} />,
     SearchSketch,
-    Code: ({ id }: { id: string }) => <CodeWindow excerpts={[getExcerpt(id)]} className="my-8" />,
-    Receipt: (receipt: ReceiptData) => <Receipt receipt={receipt} />,
   };
 }

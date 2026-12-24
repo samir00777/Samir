@@ -334,6 +334,22 @@ class Pages(ContentModel):
     contact: SimplePage
 
 
+class Note(ContentModel):
+    """A write-up. The text itself is content/notes/<slug>.mdx."""
+
+    slug: Slug
+    title: Text
+    summary: Annotated[str, Field(min_length=20, max_length=155)]
+    draft: bool = True
+    published_on: date | None = None
+
+    @model_validator(mode="after")
+    def published_notes_have_a_date(self) -> Self:
+        if not self.draft and self.published_on is None:
+            raise ValueError("a published note needs its date")
+        return self
+
+
 class ExperienceBundle(ContentModel):
     """What GET /api/experience returns."""
 

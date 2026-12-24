@@ -10,6 +10,7 @@ export interface ContentFiles {
   experience: Experience[];
   faq: FaqItem[];
   home: Home;
+  note: Note;
   now: Now;
   pages: Pages;
   profile: Profile;
@@ -216,6 +217,19 @@ export interface ArchitectureEdge {
   from: string;
   to: string;
   label?: string | null;
+}
+/**
+ * A write-up. The text itself is content/notes/<slug>.mdx.
+ *
+ * This interface was referenced by `ContentFiles`'s JSON-Schema
+ * via the `definition` "Note".
+ */
+export interface Note {
+  slug: string;
+  title: string;
+  summary: string;
+  draft?: boolean;
+  published_on?: string | null;
 }
 /**
  * This interface was referenced by `ContentFiles`'s JSON-Schema

@@ -1,0 +1,7 @@
+{
+  "slug": "what-75-tests-taught-me",
+  "title": "What 75 tests taught me about a Django project",
+  "summary": "Testing every role and workflow of a blood bank system, and what the tests found early.",
+  "draft": true,
+  "published_on": null
+}

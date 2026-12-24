@@ -1,0 +1,7 @@
+{
+  "slug": "razorpay-payments-in-django",
+  "title": "How I made Razorpay payments safe in Django",
+  "summary": "A payment can be reported twice. How a row lock makes sure it is applied once.",
+  "draft": true,
+  "published_on": null
+}

@@ -1,0 +1,23 @@
+## The problem
+
+- PreLoved sells featured-ad plans through Razorpay.
+- Razorpay reports a payment on two routes: the browser after checkout, and a webhook.
+- If both arrive together, a naive update could extend the ad twice.
+
+## Lock first, then check
+
+- Both routes end in the same function.
+- `transaction.atomic()` and `select_for_update()` lock the payment row.
+- The second call waits, sees that the payment is already paid, and stops.
+
+<Code id="preloved-mark-paid" />
+
+## Signatures
+
+- Every checkout callback and webhook carries an HMAC-SHA256 signature.
+- What I still have to tighten: refuse a call that arrives without one, also in sandbox mode.
+
+## What I would test
+
+- The same payment reported twice, in both orders.
+- A wrong signature, and a missing one.

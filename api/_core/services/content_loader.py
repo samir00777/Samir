@@ -16,6 +16,7 @@ from api._core.models.content import (
     ExperienceBundle,
     FaqItem,
     Home,
+    Note,
     Now,
     Pages,
     Profile,
@@ -37,8 +38,12 @@ CONTENT_FILES: dict[str, Any] = {
     "pages": Pages,
     "code": list[CodeExcerpt],
     "project": Project,
+    "note": Note,
 }
-"""Every content file (without .json) and its model. "project" covers content/projects/*.json."""
+"""Every content file (without .json) and its model.
+
+"project" covers content/projects/*.json, and "note" covers content/notes/*.json.
+"""
 
 
 def read_content(path: Path, content_type: Any) -> Any:

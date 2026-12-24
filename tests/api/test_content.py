@@ -3,11 +3,13 @@
 import re
 
 import pytest
+from pydantic import ValidationError
 
 from api._core.models.content import (
     Architecture,
     CodeExcerpt,
     Home,
+    Note,
     Project,
     Repo,
     Skill,
@@ -33,7 +35,9 @@ def read(name: str) -> object:
     return loader.read_content(loader.CONTENT_DIR / f"{name}.json", loader.CONTENT_FILES[name])
 
 
-@pytest.mark.parametrize("name", [name for name in loader.CONTENT_FILES if name != "project"])
+@pytest.mark.parametrize(
+    "name", [name for name in loader.CONTENT_FILES if name not in {"project", "note"}]
+)
 def test_every_content_file_matches_its_model(name: str) -> None:
     assert read(name)
 
@@ -148,3 +152,23 @@ def test_the_highlighted_words_must_be_in_the_headline() -> None:
     data["hero"]["highlight"] = "something else"
     with pytest.raises(ValueError, match="must be part of the headline"):
         Home.model_validate(data)
+
+
+def test_notes_are_drafts_until_they_have_a_date() -> None:
+    notes = [
+        loader.read_content(file, Note) for file in (loader.CONTENT_DIR / "notes").glob("*.json")
+    ]
+    assert len(notes) == 3
+    assert all(note.draft for note in notes)
+
+    published = notes[0].model_dump() | {"draft": False}
+    with pytest.raises(ValidationError, match="needs its date"):
+        Note.model_validate(published)
+    assert Note.model_validate(published | {"published_on": "2027-01-05"}).published_on
+
+
+def test_public_projects_need_the_date_of_their_last_commit() -> None:
+    project = loader.get_project("preloved")
+    assert project is not None
+    with pytest.raises(ValidationError, match="last commit"):
+        Project.model_validate(project.model_dump() | {"last_commit": None})

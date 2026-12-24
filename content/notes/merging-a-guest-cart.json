@@ -1,0 +1,7 @@
+{
+  "slug": "merging-a-guest-cart",
+  "title": "Merging a guest cart into the user’s cart at login",
+  "summary": "Two carts can hold the same product. How to join them in one transaction without losing items.",
+  "draft": true,
+  "published_on": null
+}
