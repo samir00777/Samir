@@ -6,12 +6,17 @@ import type { NextConfig } from "next";
  */
 const apiProxyUrl =
   process.env.API_PROXY_URL ??
-  (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : undefined);
+  (process.env.NODE_ENV === "development"
+    ? `http://127.0.0.1:${process.env.API_PORT ?? "8000"}`
+    : undefined);
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   trailingSlash: false,
+  agentRules: false,
+  // Content is read from disk at run time, so it has to travel with the server functions.
+  outputFileTracingIncludes: { "/**": ["./content/**/*"] },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75],
