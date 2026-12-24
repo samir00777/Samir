@@ -1,18 +1,20 @@
-import type { Metadata } from "next";
-
+import { JsonLd } from "@/components/layout/json-ld";
 import { Certifications } from "@/components/sections/experience";
 import { PageHeader } from "@/components/ui/page-header";
 import { TextLink } from "@/components/ui/text-link";
 import { Timeline, TimelineItem } from "@/components/ui/timeline";
 import { getContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
+import { profilePageData } from "@/lib/structured-data";
 
 const { title, description, lead, story, timeline } = getContent("pages").about;
 
-export const metadata: Metadata = { title, description };
+export const metadata = pageMetadata({ title, description, path: "/about" });
 
 export default function AboutPage() {
   return (
     <div className="container-site pb-20 lg:pb-28">
+      <JsonLd data={profilePageData()} />
       <PageHeader title={title} lead={lead} />
       <div className="grid-site gap-y-16">
         <div className="col-span-12 flex flex-col gap-5 lg:col-span-7">

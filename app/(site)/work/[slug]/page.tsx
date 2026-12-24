@@ -5,12 +5,15 @@ import { AT_A_GLANCE, AtAGlance } from "@/components/case-study/at-a-glance";
 import { CaseHeader } from "@/components/case-study/case-header";
 import { caseTextComponents } from "@/components/case-study/case-text";
 import { ProjectNav } from "@/components/case-study/project-nav";
+import { JsonLd } from "@/components/layout/json-ld";
 import { ReadingProgress } from "@/components/layout/reading-progress";
 import { BrowserFrame } from "@/components/ui/browser-frame";
 import { Toc } from "@/components/ui/toc";
 import { getProject, getProjects, getProjectText } from "@/lib/content";
 import { getHeadings } from "@/lib/headings";
+import { pageMetadata } from "@/lib/metadata";
 import { projectAddress } from "@/lib/project";
+import { breadcrumbData, projectData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -20,7 +23,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const project = getProject((await params).slug);
-  return project ? { title: project.title, description: project.description } : {};
+  if (!project) return {};
+  const { slug, title, description } = project;
+  return pageMetadata({ title: `${title} case study`, description, path: `/work/${slug}` });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
@@ -34,6 +39,13 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
   return (
     <>
+      <JsonLd data={projectData(project)} />
+      <JsonLd
+        data={breadcrumbData([
+          { label: "Work", path: "/work" },
+          { label: project.title, path: `/work/${slug}` },
+        ])}
+      />
       {full && <ReadingProgress />}
       <article className="container-site pb-20 lg:pb-28">
         <CaseHeader project={project} />

@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { ContactForm } from "@/components/contact/contact-form";
 import { Clock } from "@/components/layout/clock";
 import { AvailabilityChip } from "@/components/ui/availability";
@@ -10,10 +8,11 @@ import { PageHeader } from "@/components/ui/page-header";
 import { ShowPhone } from "@/components/ui/show-phone";
 import { getContent } from "@/lib/content";
 import { splitEmail } from "@/lib/email";
+import { pageMetadata } from "@/lib/metadata";
 
 const { title, description, lead } = getContent("pages").contact;
 
-export const metadata: Metadata = { title: "Contact", description };
+export const metadata = pageMetadata({ title: "Contact", description, path: "/contact" });
 
 export default function ContactPage() {
   const profile = getContent("profile");

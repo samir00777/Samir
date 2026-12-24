@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { PrintButton } from "@/components/resume/print-button";
 import { ResumeContacts } from "@/components/resume/resume-contacts";
 import {
@@ -10,13 +8,14 @@ import {
 } from "@/components/resume/resume-parts";
 import { ResumeLink } from "@/components/ui/resume-link";
 import { getContent, getProjects, getSkillGroups } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { splitEmail } from "@/lib/email";
 import { publicSiteUrl } from "@/lib/site-url";
 
 const { title, description } = getContent("pages").resume;
 const PROJECTS = 6;
 
-export const metadata: Metadata = { title, description };
+export const metadata = pageMetadata({ title, description, path: "/resume" });
 
 export default function ResumePage() {
   const profile = getContent("profile");

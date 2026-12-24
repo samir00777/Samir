@@ -45,6 +45,28 @@
       "title": "AboutPage",
       "type": "object"
     },
+    "PageMeta": {
+      "additionalProperties": false,
+      "description": "What search engines and link previews show.",
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 155,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description"
+      ],
+      "title": "PageMeta",
+      "type": "object"
+    },
     "SimplePage": {
       "additionalProperties": false,
       "properties": {
@@ -152,6 +174,9 @@
   },
   "additionalProperties": false,
   "properties": {
+    "home": {
+      "$ref": "#/$defs/PageMeta"
+    },
     "about": {
       "$ref": "#/$defs/AboutPage"
     },
@@ -175,6 +200,7 @@
     }
   },
   "required": [
+    "home",
     "about",
     "work",
     "resume",

@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
-
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { ProjectCard, ProjectRow } from "@/components/ui/project-card";
 import { WorkFilters } from "@/components/work/work-filters";
 import { getContent, getProjects } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { parseWorkQuery, selectProjects } from "@/lib/work";
 
 const { title, description, lead } = getContent("pages").work;
 
-export const metadata: Metadata = { title, description };
+export const metadata = pageMetadata({ title, description, path: "/work" });
 
 export default async function WorkPage({ searchParams }: PageProps<"/work">) {
   const query = parseWorkQuery(await searchParams);

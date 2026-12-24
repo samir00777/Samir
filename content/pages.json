@@ -1,4 +1,8 @@
 {
+  "home": {
+    "title": "Samir Karavadara — Python Backend Developer",
+    "description": "Python backend developer (Django, DRF, FastAPI, Flask) with internship experience in payments, user roles and tested apps. Open to backend internships."
+  },
   "about": {
     "title": "About",
     "description": "Samir Karavadara is a Python backend developer and B.Tech Computer Science student at LJ University in Ahmedabad, India.",

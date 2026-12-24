@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
-
 import { PageHeader } from "@/components/ui/page-header";
 import { getContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
 const { title, description, lead } = getContent("pages").now;
 
-export const metadata: Metadata = { title, description };
+export const metadata = pageMetadata({ title, description, path: "/now" });
 
 export default function NowPage() {
   const { updated, items } = getContent("now");

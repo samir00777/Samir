@@ -267,6 +267,7 @@ export interface Now {
  * via the `definition` "Pages".
  */
 export interface Pages {
+  home: PageMeta;
   about: AboutPage;
   work: SimplePage;
   resume: SimplePage;
@@ -274,6 +275,16 @@ export interface Pages {
   notes: SimplePage;
   uses: UsesPage;
   contact: SimplePage;
+}
+/**
+ * What search engines and link previews show.
+ *
+ * This interface was referenced by `ContentFiles`'s JSON-Schema
+ * via the `definition` "PageMeta".
+ */
+export interface PageMeta {
+  title: string;
+  description: string;
 }
 /**
  * This interface was referenced by `ContentFiles`'s JSON-Schema

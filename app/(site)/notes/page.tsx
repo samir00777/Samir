@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { NoteCard } from "@/components/ui/note-card";
 import { PageHeader } from "@/components/ui/page-header";
 import { getContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { getNotes } from "@/lib/notes";
 
 const { title, description, lead } = getContent("pages").notes;
 
-export const metadata: Metadata = { title, description };
+export const metadata = pageMetadata({ title, description, path: "/notes" });
 
 export default function NotesPage() {
   const notes = getNotes();

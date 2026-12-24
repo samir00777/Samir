@@ -357,7 +357,15 @@ class UsesPage(SimplePage):
     items: list[UsesItem]
 
 
+class PageMeta(ContentModel):
+    """What search engines and link previews show."""
+
+    title: Text
+    description: Annotated[str, Field(max_length=155)]
+
+
 class Pages(ContentModel):
+    home: PageMeta
     about: AboutPage
     work: SimplePage
     resume: SimplePage
