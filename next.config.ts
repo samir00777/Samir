@@ -22,7 +22,9 @@ const nextConfig: NextConfig = {
     qualities: [75],
   },
   experimental: {
-    optimizePackageImports: ["lucide-react", "radix-ui"],
+    optimizePackageImports: ["lucide-react"],
+    // Both agent options write an AGENTS.md into the repository on every start.
+    agentUpgrade: false,
   },
   async rewrites() {
     if (!apiProxyUrl) return [];
