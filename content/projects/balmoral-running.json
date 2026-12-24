@@ -60,6 +60,7 @@
     }
   ],
   "counted_on": null,
+  "last_commit": null,
   "architecture": {
     "explanation": [
       "A customer finds a variant, and the cart follows them from guest to signed-in user.",

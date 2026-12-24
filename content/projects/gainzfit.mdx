@@ -12,6 +12,8 @@ Separate tools make all of this slow and error-prone.
 - **Staff areas.** Front desk, branch managers and admins each get the pages their work needs.
 - **Server-rendered front end.** HTMX for partial updates, Chart.js for progress, Leaflet for maps, SortableJS for drag-and-drop and html5-qrcode for scanning in the browser.
 
+<Screenshots />
+
 ## Architecture
 
 <ArchitectureDiagram />
@@ -33,8 +35,6 @@ Money follows the same idea. A payment can be confirmed more than once, so the s
 - 1,091 Django tests pass. Twenty more run the ten main tasks in a real browser, on a phone and on a desktop.
 - Every link was opened as each role on a phone and on a desktop: 987 page visits with no problems, <Receipt label="Upgrade log" path="GYM · docs/UPGRADE_LOG.md" url="https://github.com/samir00777/GYM/blob/f874232a448da85edc277f6fe6aa1f4e7dd29580/docs/UPGRADE_LOG.md?plain=1#L111" />.
 - Ruff and Black report nothing, and no migration is missing.
-
-These numbers were counted again on 24 December 2026.
 
 ## What I learned
 

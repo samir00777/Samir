@@ -51,6 +51,7 @@
     }
   ],
   "counted_on": "2026-12-24",
+  "last_commit": "2026-04-20",
   "architecture": {
     "explanation": [
       "A login returns a signed token. Every task request carries it, and the user id inside decides which rows it may touch."

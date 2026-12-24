@@ -134,11 +134,15 @@ class Project(ContentModel):
     metrics: list[Metric]
     counted_on: date | None = None
     """The day the numbers were last counted in the code."""
+    last_commit: date | None = None
+    """The newest commit, for sorting. Empty for private client code."""
     architecture: Architecture | None
     screenshots: list[Screenshot]
 
     @model_validator(mode="after")
     def full_case_studies_are_complete(self) -> Self:
+        if self.repo.public and self.last_commit is None:
+            raise ValueError("a public project needs the date of its last commit")
         if self.depth == "full":
             if not 3 <= len(self.metrics) <= 4:
                 raise ValueError("a full case study shows 3 or 4 key numbers")

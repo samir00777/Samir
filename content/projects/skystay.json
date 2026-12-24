@@ -51,6 +51,7 @@
     }
   ],
   "counted_on": "2026-12-24",
+  "last_commit": null,
   "architecture": {
     "explanation": ["A booking is checked, priced and held before the payment starts."],
     "nodes": [

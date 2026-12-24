@@ -60,6 +60,7 @@
     }
   ],
   "counted_on": "2026-12-24",
+  "last_commit": "2026-12-24",
   "architecture": {
     "explanation": [
       "A Django monolith, split into 23 apps that each do one job.",

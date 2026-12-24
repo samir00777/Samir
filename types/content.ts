@@ -353,6 +353,7 @@ export interface Project {
   live: string | null;
   metrics: Metric[];
   counted_on?: string | null;
+  last_commit?: string | null;
   architecture: Architecture | null;
   screenshots: Screenshot[];
 }

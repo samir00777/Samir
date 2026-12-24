@@ -51,6 +51,7 @@
     }
   ],
   "counted_on": "2026-12-24",
+  "last_commit": "2026-12-11",
   "architecture": {
     "explanation": [
       "The website talks to one small API client, which already speaks Django’s language: cookies, CSRF tokens and JSON errors.",
