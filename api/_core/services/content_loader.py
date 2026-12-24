@@ -1,6 +1,7 @@
 """Loads and validates everything in content/. Files are read once and kept in memory."""
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -73,6 +74,12 @@ def list_projects(tag: str | None = None, featured: bool | None = None) -> list[
 
 def get_project(slug: str) -> Project | None:
     return next((project for project in list_projects() if project.slug == slug), None)
+
+
+def load_project_text(slug: str) -> str:
+    """The case study without its page parts, for the assistant."""
+    text = (CONTENT_DIR / "projects" / f"{slug}.mdx").read_text(encoding="utf-8")
+    return re.sub(r"<[A-Z][^>]*/>", "", text).strip()
 
 
 @lru_cache
