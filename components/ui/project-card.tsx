@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { BorderBeam } from "@/components/effects/border-beam";
 import { PointerLight } from "@/components/effects/pointer-light";
 import { cn } from "@/lib/cn";
+import { formatDate } from "@/lib/format";
 import { projectAddress } from "@/lib/project";
 import type { Project } from "@/types/content";
 
@@ -32,6 +33,8 @@ export function ProjectCard({
   sizes = "(min-width: 1024px) 50vw, 100vw",
   beam = false,
   narrow = false,
+  wide = false,
+  level = 3,
   className,
 }: {
   project: Project;
@@ -39,40 +42,54 @@ export function ProjectCard({
   beam?: boolean;
   /** A narrow card lets its picture fill the height of the wide card beside it. */
   narrow?: boolean;
+  /** Spans two columns, with the picture beside the text. */
+  wide?: boolean;
+  level?: 2 | 3;
   className?: string;
 }) {
   const [screenshot] = project.screenshots;
+  const Title = `h${level}` as const;
   return (
-    <Card interactive className={className}>
+    <Card interactive className={cn(wide && "lg:col-span-2", className)}>
       {beam && <BorderBeam />}
-      <PointerLight className="flex h-full flex-col gap-6 rounded-[inherit] p-5 sm:p-7">
-        <div className="flex min-h-11 items-center justify-between gap-4">
-          <ProjectBadges project={project} />
-          <CodeLink project={project} />
+      <PointerLight
+        className={cn(
+          "flex h-full flex-col gap-6 rounded-[inherit] p-5 sm:p-7",
+          wide && "lg:grid lg:grid-cols-2 lg:gap-10",
+        )}
+      >
+        <div className="contents lg:flex lg:flex-col lg:gap-6">
+          <div className="flex min-h-11 items-center justify-between gap-4">
+            <ProjectBadges project={project} />
+            <CodeLink project={project} />
+          </div>
+          <div className="flex flex-col gap-3">
+            <Title className="type-display-m">
+              <SmartLink href={`/work/${project.slug}`} className="cover-link">
+                {project.title}
+              </SmartLink>
+            </Title>
+            <p className="max-w-[56ch] text-muted">{project.outcome}</p>
+          </div>
+          <ul
+            aria-label="Key facts"
+            className="flex flex-wrap gap-x-5 gap-y-1.5 type-mono text-ink"
+          >
+            {project.key_facts.map((fact) => (
+              <li key={fact} className="flex items-center gap-2">
+                <span aria-hidden className="h-px w-3 bg-yellow-text" />
+                {fact}
+              </li>
+            ))}
+          </ul>
+          <ul aria-label="Stack" className="flex flex-wrap gap-1.5">
+            {project.stack.map((item) => (
+              <li key={item} className="flex">
+                <Chip>{item}</Chip>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="flex flex-col gap-3">
-          <h3 className="type-display-m">
-            <SmartLink href={`/work/${project.slug}`} className="cover-link">
-              {project.title}
-            </SmartLink>
-          </h3>
-          <p className="max-w-[56ch] text-muted">{project.outcome}</p>
-        </div>
-        <ul aria-label="Key facts" className="flex flex-wrap gap-x-5 gap-y-1.5 type-mono text-ink">
-          {project.key_facts.map((fact) => (
-            <li key={fact} className="flex items-center gap-2">
-              <span aria-hidden className="h-px w-3 bg-yellow-text" />
-              {fact}
-            </li>
-          ))}
-        </ul>
-        <ul aria-label="Stack" className="flex flex-wrap gap-1.5">
-          {project.stack.map((item) => (
-            <li key={item} className="flex">
-              <Chip>{item}</Chip>
-            </li>
-          ))}
-        </ul>
         {screenshot ? (
           <BrowserFrame
             screenshot={screenshot}
@@ -96,21 +113,23 @@ export function ProjectCard({
 }
 
 /** One project as a row, for the list on the Work page. */
-export function ProjectRow({ project }: { project: Project }) {
+export function ProjectRow({ project, level = 3 }: { project: Project; level?: 2 | 3 }) {
+  const Title = `h${level}` as const;
   return (
     <article className="group/card relative grid gap-x-6 gap-y-3 border-b border-line-strong py-6 md:grid-cols-[1fr_auto] md:items-center">
       <div className="flex min-w-0 flex-col gap-2.5">
-        <h3 className="type-heading">
+        <Title className="type-heading">
           <SmartLink
             href={`/work/${project.slug}`}
             className="cover-link decoration-1 underline-offset-4 group-hover/card:underline"
           >
             {project.title}
           </SmartLink>
-        </h3>
+        </Title>
         <p className="max-w-[64ch] text-muted">{project.outcome}</p>
         <p className="type-mono text-subtle">
-          {project.stack.join(" · ")} · {project.year}
+          {project.stack.join(" · ")} ·{" "}
+          {project.last_commit ? `last commit ${formatDate(project.last_commit)}` : project.year}
         </p>
       </div>
       <div className="flex items-center justify-between gap-4 md:justify-end">

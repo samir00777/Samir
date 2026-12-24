@@ -38,8 +38,8 @@ export function Receipt({ receipt, className }: { receipt: ReceiptData; classNam
         <FileCode {...icon} />
         <span className="wrap-anywhere">
           {receipt.label} · {receipt.path}
+          <Arrow {...icon} className="ml-1.5 inline size-3.5 align-text-bottom" />
         </span>
-        <Arrow {...icon} />
       </SmartLink>
     </Tooltip>
   );
