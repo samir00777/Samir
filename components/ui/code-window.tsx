@@ -18,6 +18,7 @@ export function CodeWindow({
   rotate?: boolean;
   className?: string;
 }) {
+  const rows = Math.max(...excerpts.map((excerpt) => excerpt.lines.length));
   return (
     <div
       className={cn(
@@ -34,7 +35,7 @@ export function CodeWindow({
           text: excerpt.text,
           content: (
             <>
-              <CodeLines excerpt={excerpt} />
+              <CodeLines excerpt={excerpt} rows={rows} />
               <div className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-4 py-2">
                 {excerpt.illustration ? (
                   <span className="type-mono text-yellow-text">{excerpt.receipt.label}</span>

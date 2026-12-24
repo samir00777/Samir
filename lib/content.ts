@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import type { CodeLine, HighlightedCode } from "@/types/code";
-import type { CodeExcerpt, ContentFiles, Project } from "@/types/content";
+import type { CodeExcerpt, ContentFiles, Project, Receipt } from "@/types/content";
 
 const contentDir = path.join(process.cwd(), "content");
 const cache = new Map<string, unknown>();
@@ -49,4 +49,29 @@ export function getExcerpt(id: string): Excerpt {
   if (!excerpt || !lines) throw new Error(`Unknown code excerpt: ${id}`);
   const text = lines.map((line) => line.map(([, part]) => part).join("")).join("\n");
   return { ...excerpt, lines, text };
+}
+
+export interface SkillProof {
+  name: string;
+  projects: { slug: string; title: string }[];
+  receipt: Receipt | null;
+}
+
+/** Skill groups with proof a visitor can open. A skill without any public proof is left out. */
+export function getSkillGroups(): { group: string; skills: SkillProof[] }[] {
+  const published = getProjects();
+  return getContent("skills")
+    .groups.map(({ group, skills }) => ({
+      group,
+      skills: skills
+        .map(({ name, projects = [], receipt = null }) => ({
+          name,
+          projects: published
+            .filter(({ slug }) => projects.includes(slug))
+            .map(({ slug, title }) => ({ slug, title })),
+          receipt,
+        }))
+        .filter(({ projects, receipt }) => projects.length > 0 || receipt !== null),
+    }))
+    .filter(({ skills }) => skills.length > 0);
 }

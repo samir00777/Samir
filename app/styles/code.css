@@ -54,3 +54,13 @@
 .tok-c {
   color: var(--code-comment);
 }
+
+/* Phones: a shortened excerpt shows eight lines and fades out. */
+@media (max-width: 63.99rem) {
+  [data-short] .code-lines {
+    min-height: 0 !important;
+    max-height: calc(8 * 1.375rem + 1rem);
+    overflow-y: hidden;
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+}

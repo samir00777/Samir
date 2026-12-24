@@ -9,6 +9,7 @@ import type { Project } from "@/types/content";
 import { Chip, ProjectBadges } from "./badge";
 import { BrowserFrame } from "./browser-frame";
 import { Card } from "./card";
+import { FlowPreview } from "./flow-preview";
 import { GithubIcon } from "./github-icon";
 import { SmartLink } from "./smart-link";
 
@@ -30,11 +31,14 @@ export function ProjectCard({
   project,
   sizes = "(min-width: 1024px) 50vw, 100vw",
   beam = false,
+  narrow = false,
   className,
 }: {
   project: Project;
   sizes?: string;
   beam?: boolean;
+  /** A narrow card lets its picture fill the height of the wide card beside it. */
+  narrow?: boolean;
   className?: string;
 }) {
   const [screenshot] = project.screenshots;
@@ -74,10 +78,10 @@ export function ProjectCard({
             screenshot={screenshot}
             address={projectAddress(project)}
             sizes={sizes}
-            className="mt-auto"
+            grow={narrow}
           />
         ) : (
-          <div aria-hidden className="min-h-4 flex-1" />
+          project.architecture && <FlowPreview architecture={project.architecture} />
         )}
         <p aria-hidden className="inline-flex items-center gap-2 type-small font-medium text-link">
           Read the case study
