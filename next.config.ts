@@ -1,3 +1,4 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 /**
@@ -32,4 +33,5 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Case studies and notes are compiled at build time, so no MDX code reaches the browser.
+export default createMDX()(nextConfig);
