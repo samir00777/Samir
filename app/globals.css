@@ -231,6 +231,22 @@
   max-width: 66ch;
 }
 
+/* The browser skips a distant section while the page opens; later-sections.tsx then adds them one
+   by one. The size is a guess until then. A jump link needs the real sizes at once, and so does
+   paper. */
+@utility section-later {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
+
+  html:has(:target) & {
+    content-visibility: visible;
+  }
+
+  @media print {
+    content-visibility: visible;
+  }
+}
+
 /* A link that covers its card, so the whole card is one target with one name. */
 @utility cover-link {
   &::after {
@@ -284,9 +300,5 @@
   button:not(:disabled),
   summary {
     cursor: pointer;
-  }
-
-  :target {
-    scroll-margin-top: 6rem;
   }
 }

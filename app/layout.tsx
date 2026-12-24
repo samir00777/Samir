@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
 
+import { LaterSections } from "@/components/effects/later-sections";
 import { RevealObserver } from "@/components/effects/reveal-observer";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { ToastHost } from "@/components/ui/toast-host";
@@ -42,6 +43,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           {children}
           <ToastHost />
           <RevealObserver />
+          <LaterSections />
         </ThemeProvider>
         {process.env.VERCEL && (
           <>

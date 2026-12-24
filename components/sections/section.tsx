@@ -22,7 +22,10 @@ export function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={cn("container-site flex flex-col gap-10 section-gap lg:gap-14", className)}
+      className={cn(
+        "container-site flex flex-col gap-10 section-gap section-later lg:gap-14",
+        className,
+      )}
     >
       <SectionHeader intro={intro} index={index} id={`${id}-title`} />
       {children}
