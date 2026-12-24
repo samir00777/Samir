@@ -1,10 +1,11 @@
 """Every environment variable the API reads, typed and in one place."""
 
+import secrets
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -37,7 +38,8 @@ class Settings(BaseSettings):
     github_username: str = "samir00777"
     github_token: SecretStr | None = None
 
-    ip_hash_salt: SecretStr = SecretStr("local-development-salt")
+    ip_hash_salt: SecretStr = Field(default_factory=lambda: SecretStr(secrets.token_hex(32)))
+    """Random when it is missing: a fixed value in public code would make the hashes reversible."""
 
     ask_enabled: bool = False
     llm_provider: str = "gemini"
