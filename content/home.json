@@ -1,0 +1,228 @@
+{
+  "hero": {
+    "eyebrow": "Python backend developer · Ahmedabad, India",
+    "headline_first": "I build Python backends",
+    "headline_second": "that get the hard parts right.",
+    "highlight": "hard parts",
+    "copy": "I’m Samir Karavadara. At BrainyBeam I built four projects: a marketplace with Razorpay payments, a blood bank system with 75 tests, an e-commerce store for a Canadian running-apparel brand and the website of a driving school. Now I’m looking for a Python backend role.",
+    "excerpts": ["preloved-mark-paid", "blood-bank-code-expiry", "gainzfit-role-mixin"]
+  },
+  "stats": [
+    {
+      "value": "4",
+      "label": "Projects delivered during my internship",
+      "receipt": {
+        "label": "Experience",
+        "path": "BrainyBeam, 2026",
+        "url": "/#experience"
+      }
+    },
+    {
+      "value": "10,000+",
+      "label": "Lines of Python in my internship repositories",
+      "receipt": {
+        "label": "Experience",
+        "path": "BrainyBeam, 2026",
+        "url": "/#experience"
+      }
+    },
+    {
+      "value": "1,091",
+      "label": "Automated tests in GainzFit (December 2026)",
+      "receipt": {
+        "label": "GainzFit case study",
+        "path": "README.md",
+        "url": "/work/gainzfit#testing"
+      }
+    },
+    {
+      "value": "9",
+      "label": "Projects on this site",
+      "receipt": {
+        "label": "All work",
+        "path": "/work",
+        "url": "/work"
+      }
+    }
+  ],
+  "selected_work": {
+    "eyebrow": "Selected work",
+    "title": "Projects where the details mattered",
+    "intro": "Money, access, stock and orders. Each of these had to be exactly right."
+  },
+  "how_i_build": {
+    "eyebrow": "How I build",
+    "title": "Four rules I build backends by"
+  },
+  "rules": [
+    {
+      "title": "Money moves once.",
+      "copy": "Payments are verified on the server and applied inside a transaction with row locks, so a payment can’t be applied twice.",
+      "short": "Payments are applied inside a transaction with row locks.",
+      "receipts": [
+        {
+          "label": "PreLoved",
+          "path": "payments/views.py",
+          "url": "https://github.com/samir00777/Pre-Loved/blob/37d7745ed003096246b597ddbb7fa493810a1c26/payments/views.py#L37-L54"
+        }
+      ]
+    },
+    {
+      "title": "Each role sees only its own data.",
+      "copy": "Access is checked on the server for every role: admins, sellers, donors, members.",
+      "short": "Access is checked on the server for every role.",
+      "receipts": [
+        {
+          "label": "GainzFit",
+          "path": "apps/core/mixins.py",
+          "url": "https://github.com/samir00777/GYM/blob/f874232a448da85edc277f6fe6aa1f4e7dd29580/apps/core/mixins.py#L11-L27"
+        },
+        {
+          "label": "Blood Bank",
+          "path": "blood/views.py",
+          "url": "https://github.com/samir00777/Blood-Bank-System/blob/dcd9942eba401f9c11cbeca06e97c075bd7acc73/blood/views.py#L26-L44"
+        },
+        {
+          "label": "Balmoral Running",
+          "path": "@seller_required",
+          "url": null
+        }
+      ]
+    },
+    {
+      "title": "Tests guard the rules.",
+      "copy": "75 tests in Blood Bank, 31 in Balmoral Running, 1,091 in GainzFit, and CI on PassDrive.",
+      "short": "The rules that matter are covered by automated tests.",
+      "receipts": [
+        {
+          "label": "Blood Bank",
+          "path": "blood/tests.py",
+          "url": "https://github.com/samir00777/Blood-Bank-System/blob/dcd9942eba401f9c11cbeca06e97c075bd7acc73/blood/tests.py"
+        },
+        {
+          "label": "GainzFit",
+          "path": "README.md",
+          "url": "https://github.com/samir00777/GYM/blob/f874232a448da85edc277f6fe6aa1f4e7dd29580/README.md#test-it"
+        }
+      ]
+    },
+    {
+      "title": "Fail safe, not silent.",
+      "copy": "Codes expire, uploads are checked, user HTML is cleaned, and errors tell people what to do next.",
+      "short": "Codes expire, uploads are checked and errors say what to do next.",
+      "receipts": [
+        {
+          "label": "Blood Bank",
+          "path": "blood/views.py",
+          "url": "https://github.com/samir00777/Blood-Bank-System/blob/dcd9942eba401f9c11cbeca06e97c075bd7acc73/blood/views.py#L437-L445"
+        },
+        {
+          "label": "PreLoved",
+          "path": "ads/views.py",
+          "url": "https://github.com/samir00777/Pre-Loved/blob/37d7745ed003096246b597ddbb7fa493810a1c26/ads/views.py#L44-L52"
+        }
+      ]
+    }
+  ],
+  "request_flow": {
+    "explanation": [
+      "Every request passes the view, then a service that holds the rules, then the database.",
+      "A webhook takes a second route to the same rules: its signature is checked before anything changes."
+    ],
+    "nodes": [
+      {
+        "id": "browser",
+        "label": "Browser",
+        "icon": "browser"
+      },
+      {
+        "id": "view",
+        "label": "Django view",
+        "icon": "layers"
+      },
+      {
+        "id": "service",
+        "label": "Service layer",
+        "icon": "server"
+      },
+      {
+        "id": "db",
+        "label": "PostgreSQL",
+        "icon": "database"
+      },
+      {
+        "id": "webhook",
+        "label": "Razorpay webhook",
+        "icon": "webhook"
+      },
+      {
+        "id": "signature",
+        "label": "Signature check",
+        "icon": "shield-check"
+      },
+      {
+        "id": "atomic",
+        "label": "Atomic update",
+        "icon": "package"
+      }
+    ],
+    "edges": [
+      {
+        "from": "browser",
+        "to": "view"
+      },
+      {
+        "from": "view",
+        "to": "service"
+      },
+      {
+        "from": "service",
+        "to": "db"
+      },
+      {
+        "from": "webhook",
+        "to": "signature"
+      },
+      {
+        "from": "signature",
+        "to": "atomic"
+      },
+      {
+        "from": "atomic",
+        "to": "db"
+      }
+    ]
+  },
+  "toolbox": {
+    "eyebrow": "Toolbox",
+    "title": "What I build with"
+  },
+  "experience": {
+    "eyebrow": "Experience",
+    "title": "Where I’ve worked and studied"
+  },
+  "github": {
+    "eyebrow": "Currently building",
+    "title": "Live from my GitHub"
+  },
+  "api": {
+    "eyebrow": "This site has an API",
+    "title": "Even this portfolio runs on Python.",
+    "intro": "Its backend is a FastAPI service with typed models, tests and rate limits. Try it."
+  },
+  "ask": {
+    "eyebrow": "Ask about my work",
+    "title": "Ask my work a question"
+  },
+  "ask_placeholder": "Ask about my projects, skills or availability…",
+  "ask_suggestions": [
+    "What did you build at BrainyBeam?",
+    "How did PreLoved handle payments?",
+    "Are you open to internships?"
+  ],
+  "faq": {
+    "eyebrow": "Questions",
+    "title": "Questions recruiters ask"
+  },
+  "closing": "Let’s build something reliable."
+}

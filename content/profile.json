@@ -1,0 +1,27 @@
+{
+  "name": "Samir Karavadara",
+  "short_name": "Samir",
+  "monogram": "SK",
+  "role": "Python Backend Developer",
+  "stack_line": "Django · FastAPI · Flask · REST APIs",
+  "location": "Ahmedabad, Gujarat, India",
+  "city": "Ahmedabad",
+  "time_zone": "Asia/Kolkata",
+  "utc_label": "IST (UTC+5:30)",
+  "status": "B.Tech CSE student (2024–2028); Python Django internship completed",
+  "open_to": [
+    "Python and Django backend internships now (remote, hybrid or Ahmedabad)",
+    "Full-time Python roles from 2028"
+  ],
+  "availability": "Open to Python backend internships · Remote or Ahmedabad",
+  "availability_short": "Open to internships",
+  "email": "karavadarasamir92@gmail.com",
+  "phone": "+91 87996 73722",
+  "github": "https://github.com/samir00777",
+  "linkedin": "https://www.linkedin.com/in/samir-karavadara-120341329",
+  "site_repo": "https://github.com/samir00777/Samir",
+  "resume_pdf": "/Samir_Karavadara_Python_Developer_Resume.pdf",
+  "pitch": "Python backend developer. I build Django and FastAPI systems with payments, user roles, search and checkout, and I back them with tests.",
+  "bio": "I’m a Python backend developer and a B.Tech Computer Science student at LJ University. During my internship at BrainyBeam I built four projects, from a marketplace with Razorpay payments to an e-commerce store for a Canadian running-apparel brand.",
+  "recruiter_summary": "Python backend developer (Django, DRF, FastAPI, Flask) with internship experience. Built payments with Razorpay, role-based access, email OTP verification and tested Django apps. Open to Python backend internships."
+}

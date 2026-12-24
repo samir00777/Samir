@@ -1,0 +1,90 @@
+{
+  "about": {
+    "title": "About",
+    "description": "Samir Karavadara is a Python backend developer and B.Tech Computer Science student at LJ University in Ahmedabad, India.",
+    "lead": "I’m Samir, a Python developer who likes the parts of software that have to be exactly right.",
+    "story": [
+      "I study Computer Science and Engineering at LJ University in Ahmedabad (2024–2028). I’ve written Java too, but Python is where I do my best work.",
+      "At BrainyBeam I worked as a Python Django developer intern. I delivered four projects, wrote more than 10,000 lines of Python, and learned to work like a team: feature branches, pull requests, clear commits.",
+      "On my own I build APIs with FastAPI and Flask, and I’m learning machine learning with scikit-learn and pandas. Away from code, I edit cinematic car videos."
+    ],
+    "timeline": [
+      {
+        "when": "2024",
+        "what": "Started B.Tech at LJ University"
+      },
+      {
+        "when": "2026",
+        "what": "Python Django internship at BrainyBeam"
+      },
+      {
+        "when": "December 2026",
+        "what": "Building GainzFit and starting machine learning"
+      }
+    ]
+  },
+  "work": {
+    "title": "Work",
+    "description": "Python, Django and Flask projects by Samir Karavadara: payments, user roles, stock, orders and search, each with its proof.",
+    "lead": "Filter by what you care about."
+  },
+  "resume": {
+    "title": "Résumé",
+    "description": "Résumé of Samir Karavadara, Python backend developer: internship experience, Django projects, skills and education. PDF download.",
+    "lead": "The same facts as the PDF, in one column."
+  },
+  "now": {
+    "title": "Now",
+    "description": "What Samir Karavadara is building and learning this month.",
+    "lead": "What I’m doing this month."
+  },
+  "notes": {
+    "title": "Notes",
+    "description": "Engineering write-ups by Samir Karavadara on Django, payments and testing.",
+    "lead": "What I learned while building."
+  },
+  "uses": {
+    "title": "Uses",
+    "description": "The tools Samir Karavadara uses to build Python backends, from VS Code to Docker.",
+    "lead": "The tools behind the work.",
+    "items": [
+      {
+        "name": "Windows",
+        "what": "My operating system."
+      },
+      {
+        "name": "VS Code",
+        "what": "My main editor."
+      },
+      {
+        "name": "Antigravity",
+        "what": "An AI code editor for larger changes."
+      },
+      {
+        "name": "Git and GitHub",
+        "what": "Version control, pull requests and CI."
+      },
+      {
+        "name": "Python virtual environments",
+        "what": "One environment per project."
+      },
+      {
+        "name": "Docker",
+        "what": "The same setup on every machine."
+      },
+      {
+        "name": "Swagger UI",
+        "what": "Trying out API endpoints in the browser."
+      },
+      {
+        "name": "Canva",
+        "what": "Diagrams and simple graphics."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Let’s talk.",
+    "description": "Contact Samir Karavadara about Python and Django backend roles. Email, LinkedIn, GitHub and a contact form.",
+    "lead": "Hiring for a Python or Django role, or need a backend built? Send me a message."
+  }
+}

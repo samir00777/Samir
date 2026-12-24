@@ -1,0 +1,26 @@
+[
+  {
+    "question": "Are you available now?",
+    "answer": "Yes. I’m open to Python and Django backend internships, remote or in Ahmedabad, and to full-time roles after I graduate in 2028."
+  },
+  {
+    "question": "What is your strongest stack?",
+    "answer": "Python with Django. I also build APIs with Django REST Framework and FastAPI, and I’ve used Flask."
+  },
+  {
+    "question": "Can you work in a team’s Git workflow?",
+    "answer": "Yes. At BrainyBeam I worked with feature branches and pull requests, and I write Conventional Commits."
+  },
+  {
+    "question": "Do you write tests?",
+    "answer": "Yes. Blood Bank has 75 Django tests, Balmoral Running has 31 and GainzFit has 1,091."
+  },
+  {
+    "question": "Can I see code from your internship?",
+    "answer": "PreLoved, Blood Bank and PassDrive are public on GitHub. Balmoral Running is a private client repository, so I can walk you through it on a call."
+  },
+  {
+    "question": "Where are you based?",
+    "answer": "Ahmedabad, India (IST, UTC+5:30)."
+  }
+]

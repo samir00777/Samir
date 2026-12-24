@@ -1,0 +1,333 @@
+{
+  "logos": [
+    "python",
+    "django",
+    "fastapi",
+    "flask",
+    "postgresql",
+    "mongodb",
+    "docker",
+    "git",
+    "githubactions",
+    "react",
+    "typescript",
+    "tailwindcss"
+  ],
+  "groups": [
+    {
+      "group": "Core language",
+      "skills": [
+        {
+          "name": "Python",
+          "projects": [
+            "gainzfit",
+            "preloved",
+            "balmoral-running",
+            "blood-bank",
+            "skystay",
+            "task-api",
+            "secure-complaint",
+            "cinebook-ai",
+            "setu"
+          ],
+          "receipt": null
+        }
+      ]
+    },
+    {
+      "group": "Frameworks",
+      "skills": [
+        {
+          "name": "Django",
+          "projects": [
+            "gainzfit",
+            "preloved",
+            "balmoral-running",
+            "blood-bank",
+            "skystay",
+            "cinebook-ai"
+          ],
+          "receipt": null
+        },
+        {
+          "name": "Django REST Framework",
+          "projects": [],
+          "receipt": {
+            "label": "PrintNest API",
+            "path": "PrintNest · backend/orders/views.py",
+            "url": "https://github.com/samir00777/PrintNest---3D-Printing-E-Commerce-Platform/blob/main/backend/orders/views.py"
+          }
+        },
+        {
+          "name": "FastAPI",
+          "projects": ["task-api"],
+          "receipt": {
+            "label": "api/",
+            "path": "this site · api/",
+            "url": "https://github.com/samir00777/Samir/tree/main/api"
+          }
+        },
+        {
+          "name": "Flask",
+          "projects": ["secure-complaint"],
+          "receipt": null
+        }
+      ]
+    },
+    {
+      "group": "Backend craft",
+      "skills": [
+        {
+          "name": "REST API design",
+          "projects": ["task-api"],
+          "receipt": {
+            "label": "OpenAPI docs",
+            "path": "this site · /api/docs",
+            "url": "/api/docs"
+          }
+        },
+        {
+          "name": "ORM and data modelling",
+          "projects": ["gainzfit", "preloved", "blood-bank", "balmoral-running"],
+          "receipt": null
+        },
+        {
+          "name": "Database transactions",
+          "projects": ["preloved", "balmoral-running", "blood-bank", "gainzfit"],
+          "receipt": null
+        },
+        {
+          "name": "Role-based access control",
+          "projects": ["gainzfit", "blood-bank", "balmoral-running"],
+          "receipt": null
+        },
+        {
+          "name": "JWT",
+          "projects": ["task-api"],
+          "receipt": {
+            "label": "PrintNest login",
+            "path": "PrintNest · backend/accounts/views.py",
+            "url": "https://github.com/samir00777/PrintNest---3D-Printing-E-Commerce-Platform/blob/main/backend/accounts/views.py"
+          }
+        },
+        {
+          "name": "bcrypt",
+          "projects": ["task-api"],
+          "receipt": null
+        },
+        {
+          "name": "Email OTP",
+          "projects": ["blood-bank", "gainzfit", "secure-complaint"],
+          "receipt": null
+        },
+        {
+          "name": "Razorpay payments",
+          "projects": ["preloved", "skystay"],
+          "receipt": null
+        },
+        {
+          "name": "SMTP email",
+          "projects": ["preloved", "blood-bank", "secure-complaint"],
+          "receipt": null
+        },
+        {
+          "name": "Search",
+          "projects": ["balmoral-running", "preloved"],
+          "receipt": null
+        }
+      ]
+    },
+    {
+      "group": "Testing and quality",
+      "skills": [
+        {
+          "name": "Django TestCase",
+          "projects": ["gainzfit", "blood-bank", "balmoral-running"],
+          "receipt": null
+        },
+        {
+          "name": "pytest",
+          "projects": ["setu"],
+          "receipt": {
+            "label": "tests/api",
+            "path": "this site · tests/api/",
+            "url": "https://github.com/samir00777/Samir/tree/main/tests/api"
+          }
+        },
+        {
+          "name": "GitHub Actions",
+          "projects": ["passdrive"],
+          "receipt": {
+            "label": "ci.yml",
+            "path": "this site · .github/workflows/ci.yml",
+            "url": "https://github.com/samir00777/Samir/blob/main/.github/workflows/ci.yml"
+          }
+        },
+        {
+          "name": "Ruff",
+          "projects": ["gainzfit"],
+          "receipt": {
+            "label": "pyproject.toml",
+            "path": "this site · pyproject.toml",
+            "url": "https://github.com/samir00777/Samir/blob/main/pyproject.toml"
+          }
+        },
+        {
+          "name": "Black",
+          "projects": ["gainzfit"],
+          "receipt": null
+        },
+        {
+          "name": "Pre-commit hooks",
+          "projects": ["passdrive"],
+          "receipt": null
+        }
+      ]
+    },
+    {
+      "group": "Databases",
+      "skills": [
+        {
+          "name": "PostgreSQL (Supabase)",
+          "projects": ["secure-complaint"],
+          "receipt": null
+        },
+        {
+          "name": "MySQL",
+          "projects": ["task-api"],
+          "receipt": null
+        },
+        {
+          "name": "SQLite",
+          "projects": ["gainzfit", "preloved", "blood-bank", "balmoral-running"],
+          "receipt": null
+        },
+        {
+          "name": "MongoDB",
+          "projects": ["cinebook-ai"],
+          "receipt": null
+        }
+      ]
+    },
+    {
+      "group": "Deployment and DevOps",
+      "skills": [
+        {
+          "name": "Docker",
+          "projects": [],
+          "receipt": {
+            "label": "Dockerfile",
+            "path": "this site · Dockerfile",
+            "url": "https://github.com/samir00777/Samir/blob/main/Dockerfile"
+          }
+        },
+        {
+          "name": "Vercel",
+          "projects": [],
+          "receipt": {
+            "label": "vercel.json",
+            "path": "this site · vercel.json",
+            "url": "https://github.com/samir00777/Samir/blob/main/vercel.json"
+          }
+        },
+        {
+          "name": "Python virtual environments",
+          "projects": ["gainzfit", "blood-bank"],
+          "receipt": null
+        },
+        {
+          "name": "Domain and DNS setup",
+          "projects": [],
+          "receipt": {
+            "label": "Résumé",
+            "path": "Internship at BrainyBeam",
+            "url": "/resume"
+          }
+        }
+      ]
+    },
+    {
+      "group": "Frontend (supporting)",
+      "skills": [
+        {
+          "name": "HTML and CSS",
+          "projects": ["gainzfit", "preloved", "blood-bank"],
+          "receipt": null
+        },
+        {
+          "name": "JavaScript",
+          "projects": ["gainzfit", "preloved", "cinebook-ai"],
+          "receipt": null
+        },
+        {
+          "name": "TypeScript",
+          "projects": ["passdrive"],
+          "receipt": {
+            "label": "app/",
+            "path": "this site · app/",
+            "url": "https://github.com/samir00777/Samir/tree/main/app"
+          }
+        },
+        {
+          "name": "React",
+          "projects": ["passdrive"],
+          "receipt": null
+        },
+        {
+          "name": "Tailwind CSS",
+          "projects": ["passdrive", "balmoral-running", "cinebook-ai"],
+          "receipt": null
+        },
+        {
+          "name": "Bootstrap",
+          "projects": ["gainzfit", "preloved", "blood-bank"],
+          "receipt": null
+        },
+        {
+          "name": "HTMX",
+          "projects": ["gainzfit"],
+          "receipt": null
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "skills": [
+        {
+          "name": "Git and GitHub",
+          "projects": ["gainzfit", "preloved", "blood-bank", "passdrive"],
+          "receipt": null
+        },
+        {
+          "name": "Swagger UI and OpenAPI",
+          "projects": ["task-api"],
+          "receipt": {
+            "label": "API docs",
+            "path": "this site · /api/docs",
+            "url": "/api/docs"
+          }
+        }
+      ]
+    },
+    {
+      "group": "Other languages",
+      "skills": [
+        {
+          "name": "Java",
+          "projects": ["java-ecommerce"],
+          "receipt": null
+        },
+        {
+          "name": "SQL",
+          "projects": ["task-api"],
+          "receipt": {
+            "label": "db.py",
+            "path": "this site · api/_core/db.py",
+            "url": "https://github.com/samir00777/Samir/blob/main/api/_core/db.py"
+          }
+        }
+      ]
+    }
+  ],
+  "learning_now": "Learning now: machine learning with scikit-learn, pandas and NumPy."
+}

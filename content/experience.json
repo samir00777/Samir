@@ -1,0 +1,13 @@
+[
+  {
+    "role": "Python Django Developer Intern",
+    "company": "BrainyBeam Info-Tech",
+    "period": "2026",
+    "bullets": [
+      "Built and delivered 4 projects: a classifieds marketplace (PreLoved), a blood bank system, a driving-school website (PassDrive) and a full e-commerce store with a seller portal (Balmoral Running).",
+      "Wrote 10,000+ lines of Python across Django apps: models, views, forms, authentication, payments and admin analytics.",
+      "Worked in a professional Git workflow with feature branches, pull requests and a clear commit history."
+    ],
+    "projects": ["preloved", "balmoral-running", "blood-bank", "passdrive"]
+  }
+]

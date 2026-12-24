@@ -1,0 +1,114 @@
+[
+  {
+    "id": "preloved-mark-paid",
+    "tab": "verify_payment.py",
+    "language": "python",
+    "project": "preloved",
+    "accessible_label": "Code excerpt from PreLoved: applying a payment once",
+    "illustration": false,
+    "highlight": [2, 3, 4, 5],
+    "receipt": {
+      "label": "From PreLoved",
+      "path": "payments/views.py",
+      "url": "https://github.com/samir00777/Pre-Loved/blob/37d7745ed003096246b597ddbb7fa493810a1c26/payments/views.py#L37-L54"
+    }
+  },
+  {
+    "id": "blood-bank-code-expiry",
+    "tab": "reset_code.py",
+    "language": "python",
+    "project": "blood-bank",
+    "accessible_label": "Code excerpt from Blood Bank: a reset code that expires",
+    "illustration": false,
+    "highlight": [2, 3],
+    "receipt": {
+      "label": "From Blood Bank",
+      "path": "blood/views.py",
+      "url": "https://github.com/samir00777/Blood-Bank-System/blob/dcd9942eba401f9c11cbeca06e97c075bd7acc73/blood/views.py#L437-L454"
+    }
+  },
+  {
+    "id": "gainzfit-role-mixin",
+    "tab": "roles.py",
+    "language": "python",
+    "project": "gainzfit",
+    "accessible_label": "Code excerpt from GainzFit: only the right roles get in",
+    "illustration": false,
+    "highlight": [7, 8, 9, 10, 11],
+    "receipt": {
+      "label": "From GainzFit",
+      "path": "apps/core/mixins.py",
+      "url": "https://github.com/samir00777/GYM/blob/f874232a448da85edc277f6fe6aa1f4e7dd29580/apps/core/mixins.py#L11-L27"
+    }
+  },
+  {
+    "id": "gainzfit-fulfil-payment",
+    "tab": "services.py",
+    "language": "python",
+    "project": "gainzfit",
+    "accessible_label": "Code excerpt from GainzFit: a payment is delivered once",
+    "illustration": false,
+    "highlight": [9, 10, 11],
+    "receipt": {
+      "label": "From GainzFit",
+      "path": "apps/billing/services.py",
+      "url": "https://github.com/samir00777/GYM/blob/f874232a448da85edc277f6fe6aa1f4e7dd29580/apps/billing/services.py#L428-L442"
+    }
+  },
+  {
+    "id": "blood-bank-expired-test",
+    "tab": "tests.py",
+    "language": "python",
+    "project": "blood-bank",
+    "accessible_label": "Code excerpt from Blood Bank: the test for an expired code",
+    "illustration": false,
+    "highlight": [13, 19],
+    "receipt": {
+      "label": "From Blood Bank",
+      "path": "blood/tests.py",
+      "url": "https://github.com/samir00777/Blood-Bank-System/blob/dcd9942eba401f9c11cbeca06e97c075bd7acc73/blood/tests.py#L609-L627"
+    }
+  },
+  {
+    "id": "balmoral-merge-cart",
+    "tab": "merge_guest_cart.py",
+    "language": "python",
+    "project": "balmoral-running",
+    "accessible_label": "Simplified illustration: merging a guest cart at login",
+    "illustration": true,
+    "highlight": [4, 8, 9, 12],
+    "receipt": {
+      "label": "Simplified illustration, not the client’s code",
+      "path": "private repo",
+      "url": null
+    }
+  },
+  {
+    "id": "passdrive-api-client",
+    "tab": "api.ts",
+    "language": "typescript",
+    "project": "passdrive",
+    "accessible_label": "Code excerpt from PassDrive: sending Django’s CSRF token",
+    "illustration": false,
+    "highlight": [1, 2, 3, 4, 12],
+    "receipt": {
+      "label": "From PassDrive",
+      "path": "src/lib/api.ts",
+      "url": "https://github.com/samir00777/PassDrive-UK-Driving-School-Management-System/blob/14bda6f1d08c4c3ad373248a2acdc345cdfd6aff/web/public-website/src/lib/api.ts#L67-L79"
+    }
+  },
+  {
+    "id": "secure-complaint-queue",
+    "tab": "Queue.py",
+    "language": "python",
+    "project": "secure-complaint",
+    "accessible_label": "Code excerpt from Secure Complaint: the oldest complaint first",
+    "illustration": false,
+    "highlight": [1, 4, 5],
+    "receipt": {
+      "label": "From Secure Complaint",
+      "path": "Queue.py",
+      "url": null
+    }
+  }
+]
