@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "functions": {
+    "api/index.py": { "maxDuration": 10, "includeFiles": "content/**" },
+    "api/ask.py": { "maxDuration": 30, "includeFiles": "content/**" }
+  },
+  "rewrites": [
+    { "source": "/api/ask", "destination": "/api/ask.py" },
+    { "source": "/api/(.*)", "destination": "/api/index.py" }
+  ]
+}
