@@ -8,6 +8,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { Tabs } from "@/components/ui/tabs";
 import { Tooltip } from "@/components/ui/tooltip";
+import { REASONS } from "@/lib/contact";
 import { showToast } from "@/lib/toast";
 
 export function DialogDemo() {
@@ -54,11 +55,7 @@ export function FormDemo() {
         autoComplete="off"
         error="Enter a full email address, like name@example.com."
       />
-      <SelectField
-        id="demo-reason"
-        label="Reason"
-        options={["Internship", "Full-time role", "Freelance project", "Something else"]}
-      />
+      <SelectField id="demo-reason" label="Reason" options={REASONS} />
       <div className="md:col-span-2">
         <TextAreaField id="demo-message" label="Message" hint="At least 20 characters." />
       </div>

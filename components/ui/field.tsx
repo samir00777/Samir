@@ -79,14 +79,17 @@ export function TextAreaField(props: FieldProps & ComponentPropsWithRef<"textare
 export function SelectField({
   options,
   ...props
-}: FieldProps & ComponentPropsWithRef<"select"> & { options: readonly string[] }) {
+}: FieldProps &
+  ComponentPropsWithRef<"select"> & { options: readonly { value: string; label: string }[] }) {
   const { field, aria, rest } = split(props);
   return (
     <FieldFrame {...field}>
       <span className="relative block">
         <select {...aria} {...rest} className={cn(control, "h-12 appearance-none pr-10")}>
-          {options.map((option) => (
-            <option key={option}>{option}</option>
+          {options.map(({ value, label }) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
           ))}
         </select>
         <ChevronDown
