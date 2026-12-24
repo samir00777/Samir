@@ -37,6 +37,11 @@ export function getProject(slug: string): Project | undefined {
   return getProjects().find((project) => project.slug === slug);
 }
 
+/** The MDX source of a case study. The page itself renders the compiled version. */
+export function getProjectText(slug: string): string {
+  return readFileSync(path.join(contentDir, "projects", `${slug}.mdx`), "utf8");
+}
+
 export interface Excerpt extends CodeExcerpt {
   lines: CodeLine[];
   /** The code as plain text, for the copy button. */
