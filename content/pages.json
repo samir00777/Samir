@@ -50,15 +50,15 @@
     "items": [
       {
         "name": "Windows",
-        "what": "My operating system."
+        "what": "Operating system."
       },
       {
         "name": "VS Code",
-        "what": "My main editor."
+        "what": "Code editor."
       },
       {
         "name": "Antigravity",
-        "what": "An AI code editor for larger changes."
+        "what": "AI code editor."
       },
       {
         "name": "Git and GitHub",
@@ -66,11 +66,11 @@
       },
       {
         "name": "Python virtual environments",
-        "what": "One environment per project."
+        "what": "Separate packages for each project."
       },
       {
         "name": "Docker",
-        "what": "The same setup on every machine."
+        "what": "Containers."
       },
       {
         "name": "Swagger UI",
@@ -78,7 +78,7 @@
       },
       {
         "name": "Canva",
-        "what": "Diagrams and simple graphics."
+        "what": "Graphics and layouts."
       }
     ]
   },

@@ -9,7 +9,7 @@ export function TimelineItem({ when, children }: { when: string; children: React
   return (
     <li
       data-reveal=""
-      className="group/time grid gap-x-10 gap-y-2 border-l border-line-strong pb-12 pl-6 last:pb-0 md:grid-cols-[11rem_1fr] md:border-l-0 md:pl-0"
+      className="group/time grid gap-x-10 gap-y-2 border-l border-line-strong pb-12 pl-6 last:pb-0 md:grid-cols-[11rem_1fr] md:border-l-0 md:pb-0 md:pl-0"
     >
       <p className="relative pt-1 type-mono text-subtle">
         <span
