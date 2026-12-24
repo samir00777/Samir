@@ -176,6 +176,29 @@ class Profile(ContentModel):
     recruiter_summary: Annotated[str, Field(max_length=300)]
 
 
+class PublicProfile(ContentModel):
+    """What GET /api/profile returns. Phone and email stay out of reach of scrapers."""
+
+    name: Text
+    role: Text
+    stack_line: Text
+    location: Text
+    time_zone: Text
+    status: Text
+    open_to: list[Text]
+    availability: Text
+    github: Url
+    linkedin: Url
+    site_repo: Url
+    resume_pdf: Link
+    pitch: Text
+    bio: Text
+
+    @classmethod
+    def from_profile(cls, profile: Profile) -> "PublicProfile":
+        return cls.model_validate(profile.model_dump(include=set(cls.model_fields)))
+
+
 class Skill(ContentModel):
     name: Text
     projects: list[Slug] = []
