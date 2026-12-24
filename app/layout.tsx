@@ -5,7 +5,7 @@ import { RevealObserver } from "@/components/effects/reveal-observer";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { ToastHost } from "@/components/ui/toast-host";
 import { fontVariables } from "@/lib/fonts";
-import { recruiterViewScript } from "@/lib/recruiter-script";
+import { earlyScript } from "@/lib/early-script";
 
 import "./globals.css";
 
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en-IN" className={fontVariables} suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: recruiterViewScript }} />
+        <script dangerouslySetInnerHTML={{ __html: earlyScript }} />
         <ThemeProvider>
           {children}
           <ToastHost />

@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 import { track } from "./analytics";
-import { VIEW_KEY } from "./recruiter-script";
+import { VIEW_KEY } from "./early-script";
 
 const CHANGE = "site:view";
 

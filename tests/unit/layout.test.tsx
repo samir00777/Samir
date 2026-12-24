@@ -7,7 +7,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { RecruiterToggle } from "@/components/layout/recruiter-toggle";
 import { joinEmail, splitEmail } from "@/lib/email";
 import { addRecent, isTyping, readRecent } from "@/lib/palette";
-import { recruiterViewScript } from "@/lib/recruiter-script";
+import { earlyScript } from "@/lib/early-script";
 import { setRecruiterView, useRecruiterView } from "@/lib/recruiter-view";
 import { allPages, isActive, mainNav } from "@/lib/site";
 
@@ -80,7 +80,7 @@ describe("isTyping", () => {
 });
 
 describe("Recruiter view", () => {
-  const run = () => new Function(recruiterViewScript)();
+  const run = () => new Function(earlyScript)();
 
   it("remembers the choice and tells every listener", () => {
     const { result } = renderHook(() => useRecruiterView());
