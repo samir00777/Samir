@@ -1,6 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
+
 import { Button, ButtonLink } from "@/components/ui/button";
+import { reportError } from "@/lib/report-error";
 
 export default function ErrorPage({
   error,
@@ -9,6 +12,11 @@ export default function ErrorPage({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    // The server has already logged its own errors.
+    if (!error.digest) void reportError(error);
+  }, [error]);
+
   return (
     <div className="container-site flex flex-col items-start gap-6 py-16 lg:py-24">
       <h1 className="max-w-[20ch] type-display-l">Something broke on my side.</h1>
