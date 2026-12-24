@@ -1,14 +1,17 @@
 """The database: contact messages and questions to the assistant."""
 
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from functools import cached_property
 
-from sqlalchemy import JSON, Column, DateTime, Engine, Text
+from sqlalchemy import JSON, Column, DateTime, Engine, Text, delete
 from sqlalchemy.pool import NullPool
-from sqlmodel import Field, Session, SQLModel, create_engine
+from sqlmodel import Field, Session, SQLModel, col, create_engine
 
 from api._core.config import ROOT, Settings
+
+KEEP = timedelta(days=365)
+"""Messages and questions are deleted after this time."""
 
 
 def _now() -> datetime:
@@ -78,8 +81,13 @@ class Database:
         return engine
 
     def save[Row: SQLModel](self, row: Row) -> Row:
-        """Adds or updates one row. It blocks, so call it from a worker thread."""
+        """Adds or updates one row and deletes the expired ones.
+
+        It blocks, so call it from a worker thread.
+        """
         with Session(self._engine, expire_on_commit=False) as session:
+            for table in (ContactMessage, AskLog):
+                session.execute(delete(table).where(col(table.created_at) < _now() - KEEP))
             saved = session.merge(row)
             session.commit()
             return saved

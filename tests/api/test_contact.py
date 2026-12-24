@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import pytest
@@ -11,7 +12,7 @@ from sqlalchemy import text
 from sqlmodel import Session, create_engine, select
 
 from api._core.config import Settings
-from api._core.db import ContactMessage, database_url
+from api._core.db import AskLog, ContactMessage, database_url
 from api._core.routers import contact
 from api._core.security import JsonLogFormatter
 from api._core.services.container import Services
@@ -58,6 +59,32 @@ async def test_a_message_is_stored_and_emailed(
     assert "Example Ltd" in to_samir.text
     assert to_sender.to == "asha@example.com"
     assert FORM["message"] not in to_sender.text
+
+
+async def test_a_new_message_deletes_everything_older_than_a_year(
+    client: AsyncClient, settings: Settings
+) -> None:
+    def written(days_ago: int) -> dict[str, Any]:
+        return {"created_at": datetime.now(UTC) - timedelta(days=days_ago), "visitor_hash": "x"}
+
+    url = database_url(settings) or ""
+    engine = create_engine(url)
+    ContactMessage.metadata.create_all(engine)
+    with Session(engine) as session:
+        for name, days_ago in (("old", 366), ("recent", 364)):
+            session.add(
+                ContactMessage(
+                    name=name, email="a@b.co", reason="other", message="m", **written(days_ago)
+                )
+            )
+            session.add(AskLog(question=name, answer="a", latency_ms=1, **written(days_ago)))
+        session.commit()
+
+    assert (await client.post("/api/contact", json=FORM)).status_code == 201
+
+    assert {row.name for row in stored(settings)} == {"recent", "Asha"}
+    with Session(engine) as session:
+        assert [row.question for row in session.exec(select(AskLog))] == ["recent"]
 
 
 async def test_a_bot_that_fills_the_trap_learns_nothing(
