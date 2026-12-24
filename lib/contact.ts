@@ -7,7 +7,7 @@ export const REASONS = [
   { value: "other", label: "Something else" },
 ] as const;
 
-/** The same rules as ContactIn in api/_core/models/contact.py, which has the last word. */
+/** The same rules as ContactIn in api/_core/models/requests.py, which has the last word. */
 export const contactSchema = z.object({
   name: z
     .string()
@@ -56,7 +56,7 @@ export async function sendContact(form: ContactForm, elapsedMs: number): Promise
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...form, elapsed_ms: Math.round(elapsedMs) }),
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(20_000),
     });
     if (response.ok) return { status: "sent" };
     const { error } = (await response.json()) as ApiError;

@@ -1,12 +1,12 @@
 """GET /api/health: is the service up, and which version is it?"""
 
 from datetime import UTC, datetime
-from typing import Annotated, Literal
+from typing import Literal
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Response
 from pydantic import BaseModel
 
-from api._core.config import Settings, get_settings
+from api._core.services.container import ServicesDep
 
 VERSION = "1.0.0"
 
@@ -21,9 +21,7 @@ class Health(BaseModel):
 
 
 @router.get("/health", summary="Service status")
-async def read_health(
-    response: Response, settings: Annotated[Settings, Depends(get_settings)]
-) -> Health:
+async def read_health(response: Response, services: ServicesDep) -> Health:
     response.headers["Cache-Control"] = "no-store"
-    commit = settings.vercel_git_commit_sha[:7] or "local"
+    commit = services.settings.vercel_git_commit_sha[:7] or "local"
     return Health(version=VERSION, commit=commit, time=datetime.now(UTC))
