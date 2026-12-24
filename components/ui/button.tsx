@@ -17,12 +17,12 @@ const buttonStyles = cva(
           "border border-line-strong bg-canvas text-ink hover:border-input hover:bg-surface-2",
         ghost: "text-muted hover:bg-surface-2 hover:text-ink",
       },
-      size: { md: "h-10 px-4 text-[0.9375rem]", lg: "h-12 px-5 text-base" },
-      iconOnly: { true: "px-0", false: "" },
+      size: { md: "h-10 text-[0.9375rem]", lg: "h-12 text-base" },
+      iconOnly: { true: "aspect-square", false: "" },
     },
     compoundVariants: [
-      { iconOnly: true, size: "md", class: "w-10" },
-      { iconOnly: true, size: "lg", class: "w-12" },
+      { iconOnly: false, size: "md", class: "px-4" },
+      { iconOnly: false, size: "lg", class: "px-5" },
     ],
     defaultVariants: { variant: "secondary", size: "md", iconOnly: false },
   },
@@ -48,10 +48,10 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      type={type}
+      type={loading ? "button" : type}
       aria-busy={loading || undefined}
       aria-disabled={loading || undefined}
-      onClick={loading ? (event) => event.preventDefault() : onClick}
+      onClick={loading ? undefined : onClick}
       className={cn(buttonStyles({ variant, size }), className)}
       {...props}
     >

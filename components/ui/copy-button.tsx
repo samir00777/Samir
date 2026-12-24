@@ -35,8 +35,9 @@ export function CopyButton({
     );
   }
   return (
-    <Button aria-label={label} onClick={copy} {...props}>
+    <Button onClick={copy} {...props}>
       {children}
+      <span className="sr-only">, {label}</span>
       {icon}
     </Button>
   );
