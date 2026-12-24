@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+.venv/
+# builds
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# secrets and local data
+.env
+.env.*
+!.env.example
+.data/
+# Clash Display may be self-hosted but not redistributed, so the build downloads it
+fonts/clash/
+# test output
+test-results/
+playwright-report/
+.lighthouseci/
+.vercel/
+# private notes
+*.docx
+.DS_Store

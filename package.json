@@ -1,0 +1,88 @@
+{
+  "name": "samir-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Samir Karavadara, Python backend developer. Next.js website with a FastAPI backend.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "dev:api": "node scripts/python.mjs -m uvicorn api.index:app --reload --reload-dir api --reload-dir content --port 8000",
+    "dev:all": "concurrently -k -n web,api -c blue,yellow \"pnpm dev\" \"pnpm dev:api\"",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "postinstall": "node scripts/fetch-fonts.mjs",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "7.0.27",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/speed-insights": "2.1.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "cmdk": "1.1.1",
+    "geist": "1.10.0",
+    "lenis": "1.3.32",
+    "lucide-react": "1.96.0",
+    "motion": "15.0.3",
+    "next": "16.5.3",
+    "next-mdx-remote": "6.0.0",
+    "next-themes": "0.4.6",
+    "radix-ui": "1.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.94.0",
+    "shiki": "4.8.2",
+    "simple-icons": "16.41.0",
+    "sonner": "2.0.8",
+    "tailwind-merge": "3.7.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "concurrently": "10.1.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "10.2.0",
+    "husky": "9.1.7",
+    "jsdom": "31.3.0",
+    "json-schema-to-typescript": "16.0.0",
+    "lint-staged": "17.7.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,mjs}": [
+      "eslint --fix --max-warnings 0",
+      "prettier --write"
+    ],
+    "*.{json,css,md,mdx,yml}": [
+      "prettier --write"
+    ]
+  },
+  "packageManager": "pnpm@12.30.1"
+}

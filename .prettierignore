@@ -1,0 +1,13 @@
+.next
+.venv
+node_modules
+pnpm-lock.yaml
+public
+content/code
+content/schemas
+types/content.ts
+playwright-report
+test-results
+api
+tests/api
+.lighthouseci
