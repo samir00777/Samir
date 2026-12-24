@@ -21,10 +21,12 @@
   ],
   "repo": {
     "url": "https://github.com/samir00777/E-commerce",
-    "public": true
+    "public": true,
+    "paused": false
   },
   "live": null,
   "metrics": [],
+  "counted_on": null,
   "architecture": null,
   "screenshots": []
 }

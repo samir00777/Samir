@@ -17,7 +17,8 @@
   "key_facts": ["Razorpay with HMAC checks", "Row-locked payment updates", "XSS-safe listings"],
   "repo": {
     "url": "https://github.com/samir00777/Pre-Loved",
-    "public": true
+    "public": true,
+    "paused": false
   },
   "live": null,
   "metrics": [
@@ -49,6 +50,7 @@
       }
     }
   ],
+  "counted_on": "2026-12-24",
   "architecture": {
     "explanation": [
       "Razorpay reports a payment on two routes: through the browser and through a webhook.",

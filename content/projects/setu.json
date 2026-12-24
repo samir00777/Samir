@@ -17,10 +17,12 @@
   "key_facts": ["Everything runs on the PC", "Risky steps ask first", "700 test functions"],
   "repo": {
     "url": "https://github.com/samir00777/Setu",
-    "public": true
+    "public": true,
+    "paused": false
   },
   "live": null,
   "metrics": [],
+  "counted_on": null,
   "architecture": null,
   "screenshots": []
 }

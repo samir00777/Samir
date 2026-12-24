@@ -17,7 +17,8 @@
   "key_facts": ["23 Django apps", "1,091 tests", "6 user roles"],
   "repo": {
     "url": "https://github.com/samir00777/GYM",
-    "public": true
+    "public": true,
+    "paused": false
   },
   "live": null,
   "metrics": [
@@ -58,6 +59,7 @@
       }
     }
   ],
+  "counted_on": "2026-12-24",
   "architecture": {
     "explanation": [
       "A Django monolith, split into 23 apps that each do one job.",

@@ -17,10 +17,12 @@
   "key_facts": ["Movies imported from TMDb", "MongoDB through PyMongo", "Seats, food and tickets"],
   "repo": {
     "url": "https://github.com/samir00777/CineBook-AI",
-    "public": true
+    "public": true,
+    "paused": false
   },
   "live": null,
   "metrics": [],
+  "counted_on": null,
   "architecture": null,
   "screenshots": []
 }

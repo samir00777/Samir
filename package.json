@@ -23,7 +23,8 @@
     "postinstall": "node scripts/fetch-fonts.mjs",
     "prepare": "husky",
     "gen:types": "node scripts/python.mjs scripts/export_schemas.py && tsx scripts/gen-types.ts",
-    "check:content": "tsx scripts/check-content.ts"
+    "check:content": "tsx scripts/check-content.ts",
+    "gen:code": "tsx scripts/highlight-code.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.27",

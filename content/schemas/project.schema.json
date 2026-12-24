@@ -197,6 +197,11 @@
         "public": {
           "title": "Public",
           "type": "boolean"
+        },
+        "paused": {
+          "default": false,
+          "title": "Paused",
+          "type": "boolean"
         }
       },
       "required": [
@@ -382,6 +387,19 @@
       },
       "title": "Metrics",
       "type": "array"
+    },
+    "counted_on": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Counted On"
     },
     "architecture": {
       "anyOf": [

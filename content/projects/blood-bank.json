@@ -17,7 +17,8 @@
   "key_facts": ["3 roles", "Email OTP reset", "75 tests"],
   "repo": {
     "url": "https://github.com/samir00777/Blood-Bank-System",
-    "public": true
+    "public": true,
+    "paused": false
   },
   "live": null,
   "metrics": [
@@ -58,6 +59,7 @@
       }
     }
   ],
+  "counted_on": "2026-12-24",
   "architecture": {
     "explanation": [
       "Each role has its own login, dashboard and access check on the server.",

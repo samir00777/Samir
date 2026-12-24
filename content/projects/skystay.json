@@ -17,7 +17,8 @@
   "key_facts": ["18% GST breakdown", "15-minute room hold", "English and Hindi"],
   "repo": {
     "url": null,
-    "public": false
+    "public": false,
+    "paused": false
   },
   "live": null,
   "metrics": [
@@ -49,6 +50,7 @@
       }
     }
   ],
+  "counted_on": "2026-12-24",
   "architecture": {
     "explanation": ["A booking is checked, priced and held before the payment starts."],
     "nodes": [

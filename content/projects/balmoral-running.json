@@ -17,7 +17,8 @@
   "key_facts": ["46 products", "292 variants", "Synonym search"],
   "repo": {
     "url": null,
-    "public": false
+    "public": false,
+    "paused": false
   },
   "live": null,
   "metrics": [
@@ -58,6 +59,7 @@
       }
     }
   ],
+  "counted_on": null,
   "architecture": {
     "explanation": [
       "A customer finds a variant, and the cart follows them from guest to signed-in user.",

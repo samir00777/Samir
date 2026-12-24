@@ -17,7 +17,8 @@
   "key_facts": ["Django-ready API client", "Postcode checker", "CI on every push"],
   "repo": {
     "url": "https://github.com/samir00777/PassDrive-UK-Driving-School-Management-System",
-    "public": true
+    "public": true,
+    "paused": false
   },
   "live": null,
   "metrics": [
@@ -49,6 +50,7 @@
       }
     }
   ],
+  "counted_on": "2026-12-24",
   "architecture": {
     "explanation": [
       "The website talks to one small API client, which already speaks Django’s language: cookies, CSRF tokens and JSON errors.",

@@ -17,7 +17,8 @@
   "key_facts": ["1-hour tokens", "bcrypt passwords", "OpenAPI docs"],
   "repo": {
     "url": "https://github.com/samir00777/Task-Management-REST-API-using-FastAPI-MySQL-and-JWT.",
-    "public": true
+    "public": true,
+    "paused": false
   },
   "live": null,
   "metrics": [
@@ -49,6 +50,7 @@
       }
     }
   ],
+  "counted_on": "2026-12-24",
   "architecture": {
     "explanation": [
       "A login returns a signed token. Every task request carries it, and the user id inside decides which rows it may touch."

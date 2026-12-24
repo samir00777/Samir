@@ -352,6 +352,7 @@ export interface Project {
   repo: Repo;
   live: string | null;
   metrics: Metric[];
+  counted_on?: string | null;
   architecture: Architecture | null;
   screenshots: Screenshot[];
 }
@@ -362,6 +363,7 @@ export interface Project {
 export interface Repo {
   url: string | null;
   public: boolean;
+  paused?: boolean;
 }
 /**
  * This interface was referenced by `ContentFiles`'s JSON-Schema

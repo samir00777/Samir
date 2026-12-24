@@ -4,6 +4,7 @@
 TypeScript. The website, the API and the checks therefore always agree on the shape of the data.
 """
 
+from datetime import date
 from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints, model_validator
@@ -64,11 +65,15 @@ class Metric(ContentModel):
 class Repo(ContentModel):
     url: Url | None
     public: bool
+    # True while a public repository is being cleaned up: no link, and no "Private code" label.
+    paused: bool = False
 
     @model_validator(mode="after")
     def private_code_has_no_link(self) -> Self:
         if self.public != (self.url is not None):
             raise ValueError("a public repository needs a url, and a private one must not have it")
+        if self.paused and self.public:
+            raise ValueError("a paused repository must not be linked")
         return self
 
 
@@ -127,6 +132,8 @@ class Project(ContentModel):
     repo: Repo
     live: Url | None
     metrics: list[Metric]
+    counted_on: date | None = None
+    """The day the numbers were last counted in the code."""
     architecture: Architecture | None
     screenshots: list[Screenshot]
 

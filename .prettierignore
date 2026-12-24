@@ -11,3 +11,4 @@ test-results
 api
 tests/api
 .lighthouseci
+content/generated/

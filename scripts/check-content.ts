@@ -6,6 +6,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 import type { CodeExcerpt, Project } from "../types/content";
+import { highlightAll, outputFile } from "./highlight-code";
 
 const root = path.join(import.meta.dirname, "..");
 const content = path.join(root, "content");
@@ -62,6 +63,10 @@ for (const excerpt of await readJson<CodeExcerpt[]>("code.json")) {
   }
 }
 
+const generated = existsSync(outputFile) ? await readFile(outputFile, "utf8") : "";
+if (generated !== `${JSON.stringify(await highlightAll())}\n`)
+  problems.push("generated/code.json is out of date, run: pnpm gen:code");
+
 const unfinished = /\bTODO\b|lorem|\{\{/i;
 const banned =
   /\b(passionate|guru|ninja|rockstar|wizard|cutting-edge|seamless|robust|leverage|synergy|world-class|hard-working|team player|quick learner|hi there)\b/i;
@@ -69,7 +74,7 @@ for (const entry of await readdir(content, { recursive: true, withFileTypes: tru
   if (!entry.isFile() || !/\.(json|mdx|txt)$/.test(entry.name)) continue;
   const file = path.join(entry.parentPath, entry.name);
   const relative = path.relative(content, file).replaceAll("\\", "/");
-  if (relative.startsWith("schemas/")) continue;
+  if (/^(schemas|generated)\//.test(relative)) continue;
   const text = await readFile(file, "utf8");
   if (unfinished.test(text)) problems.push(`${relative}: contains unfinished text`);
   const word = relative.startsWith("code/") ? null : banned.exec(text);
