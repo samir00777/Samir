@@ -5,16 +5,16 @@ import { expectAccessible, expectNoSidewaysScroll, readToTheEnd } from "./helper
 const PAGES = ["/about", "/resume", "/now", "/uses", "/contact", "/missing-page"];
 
 for (const colorScheme of ["dark", "light"] as const) {
-  test(`the other pages are accessible in ${colorScheme}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-    for (const path of PAGES) {
+  for (const path of PAGES) {
+    test(`${path} is accessible in ${colorScheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await page.goto(path);
       await readToTheEnd(page);
       await expect(page.locator("h1")).toHaveCount(1);
       await expectNoSidewaysScroll(page);
       await expectAccessible(page);
-    }
-  });
+    });
+  }
 }
 
 test("an unknown address answers 404 and leads back", async ({ page }) => {

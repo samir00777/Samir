@@ -10,7 +10,7 @@ test("a recruiter sees role, availability, résumé and email at once", async ({
   await page.goto("/");
   const screens = isMobile ? 2 : 1;
   const height = page.viewportSize()?.height ?? 0;
-  const hero = page.locator("section").first();
+  const hero = page.getByRole("region", { name: /I build Python backends/ });
   for (const target of [
     hero.getByText("Python backend developer · Ahmedabad, India"),
     hero.getByText("Open to Python backend internships · Remote or Ahmedabad"),
