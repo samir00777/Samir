@@ -87,7 +87,8 @@ export function ArchitectureDiagram({
   const down = direction === "down";
   const { columns, rows, nodes, edges } = layoutDiagram(architecture, down);
   const width = columns * CELLS[direction].width;
-  const height = rows * CELLS[direction].height - (down ? CELLS.down.height - BOX - 2 * TOP : 0);
+  const lastRow = BOX + (down ? 2 : 4) * TOP;
+  const height = (rows - 1) * CELLS[direction].height + lastRow;
   const find = (id: string) => nodes.find((node) => node.id === id);
 
   return (
@@ -95,7 +96,7 @@ export function ArchitectureDiagram({
       <svg
         aria-hidden
         viewBox={`0 0 ${width} ${height}`}
-        className="diagram hidden w-full md:block"
+        className="diagram hidden w-full overflow-visible md:block"
         style={{ maxWidth: width * 1.15 }}
       >
         {edges.map((edge, index) => {
