@@ -2,6 +2,8 @@ import { Download, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { AskPanel } from "@/components/ask/ask-panel";
+import { AskSheet } from "@/components/ask/ask-sheet";
 import { Marquee } from "@/components/effects/marquee";
 import { GridPattern } from "@/components/effects/grid-pattern";
 import { Magnet } from "@/components/effects/magnet";
@@ -217,6 +219,16 @@ export default function StyleGuidePage() {
             >
               <pre className="p-4 type-code">{'{ "status": "ok" }'}</pre>
             </Terminal>
+          </Section>
+
+          <Section id="assistant" title="Assistant">
+            <AskPanel
+              copy={{ placeholder: home.ask_placeholder, suggestions: home.ask_suggestions }}
+            />
+            <AskSheet
+              title={home.ask.title}
+              copy={{ placeholder: home.ask_placeholder, suggestions: home.ask_suggestions }}
+            />
           </Section>
 
           <Section id="cards" title="Cards">
