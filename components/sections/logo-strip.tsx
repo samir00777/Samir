@@ -1,39 +1,7 @@
 import type { CSSProperties } from "react";
-import {
-  siDjango,
-  siDocker,
-  siFastapi,
-  siFlask,
-  siGit,
-  siGithubactions,
-  siMongodb,
-  siMysql,
-  siPostgresql,
-  siPython,
-  siReact,
-  siTailwindcss,
-  siTypescript,
-} from "simple-icons";
 
 import { Marquee } from "@/components/effects/marquee";
-
-const LOGOS = Object.fromEntries(
-  [
-    siPython,
-    siDjango,
-    siFastapi,
-    siFlask,
-    siPostgresql,
-    siMysql,
-    siMongodb,
-    siDocker,
-    siGit,
-    siGithubactions,
-    siReact,
-    siTypescript,
-    siTailwindcss,
-  ].map((logo) => [logo.slug, logo]),
-);
+import { LOGOS } from "@/lib/logos";
 
 /** The logos of the tools Samir works with. They show their own colour on hover. */
 export function LogoStrip({ slugs }: { slugs: string[] }) {
@@ -53,7 +21,7 @@ export function LogoStrip({ slugs }: { slugs: string[] }) {
               className="size-6 fill-current transition-colors duration-(--dur-small) hover:text-(--brand)"
               style={{ "--brand": `#${logo.hex}` } as CSSProperties}
             >
-              <path d={logo.path} />
+              <use href={`/logos.svg#${slug}`} />
             </svg>
             {logo.title}
           </span>
