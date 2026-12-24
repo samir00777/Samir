@@ -229,6 +229,53 @@
       "title": "Receipt",
       "type": "object"
     },
+    "RecruiterBrief": {
+      "additionalProperties": false,
+      "description": "The one-screen view. Everything else on it comes from the other content files.",
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "stack": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Stack",
+          "type": "array"
+        },
+        "proof": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Proof",
+          "type": "array"
+        },
+        "projects": {
+          "items": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Projects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "stack",
+        "proof",
+        "projects"
+      ],
+      "title": "RecruiterBrief",
+      "type": "object"
+    },
     "Rule": {
       "additionalProperties": false,
       "properties": {
@@ -312,6 +359,9 @@
     "hero": {
       "$ref": "#/$defs/Hero"
     },
+    "recruiter": {
+      "$ref": "#/$defs/RecruiterBrief"
+    },
     "stats": {
       "items": {
         "$ref": "#/$defs/Metric"
@@ -378,6 +428,7 @@
   },
   "required": [
     "hero",
+    "recruiter",
     "stats",
     "selected_work",
     "how_i_build",

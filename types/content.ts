@@ -91,6 +91,7 @@ export interface FaqItem {
  */
 export interface Home {
   hero: Hero;
+  recruiter: RecruiterBrief;
   /**
    * @minItems 4
    * @maxItems 4
@@ -129,6 +130,28 @@ export interface Hero {
    * @maxItems 3
    */
   excerpts: string[];
+}
+/**
+ * The one-screen view. Everything else on it comes from the other content files.
+ *
+ * This interface was referenced by `ContentFiles`'s JSON-Schema
+ * via the `definition` "RecruiterBrief".
+ */
+export interface RecruiterBrief {
+  title: string;
+  /**
+   * @minItems 1
+   */
+  stack: string[];
+  /**
+   * @minItems 1
+   */
+  proof: string[];
+  /**
+   * @minItems 3
+   * @maxItems 3
+   */
+  projects: string[];
 }
 /**
  * A number on the site. It cannot exist without its receipt.

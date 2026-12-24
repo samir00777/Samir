@@ -7,6 +7,15 @@
     "copy": "I’m Samir Karavadara. At BrainyBeam I built four projects: a marketplace with Razorpay payments, a blood bank system with 75 tests, an e-commerce store for a Canadian running-apparel brand and the website of a driving school. Now I’m looking for a Python backend role.",
     "excerpts": ["preloved-mark-paid", "blood-bank-code-expiry", "gainzfit-role-mixin"]
   },
+  "recruiter": {
+    "title": "At a glance",
+    "stack": ["Python", "Django", "Django REST Framework", "FastAPI"],
+    "proof": [
+      "4 projects delivered during the internship",
+      "75 tests in Blood Bank, 31 in Balmoral Running, 1,091 in GainzFit"
+    ],
+    "projects": ["gainzfit", "preloved", "balmoral-running"]
+  },
   "stats": [
     {
       "value": "4",

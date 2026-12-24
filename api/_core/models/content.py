@@ -301,8 +301,18 @@ class Hero(ContentModel):
         return self
 
 
+class RecruiterBrief(ContentModel):
+    """The one-screen view. Everything else on it comes from the other content files."""
+
+    title: Text
+    stack: Annotated[list[Text], Field(min_length=1)]
+    proof: Annotated[list[Text], Field(min_length=1)]
+    projects: Annotated[list[Slug], Field(min_length=3, max_length=3)]
+
+
 class Home(ContentModel):
     hero: Hero
+    recruiter: RecruiterBrief
     stats: Annotated[list[Metric], Field(min_length=4, max_length=4)]
     selected_work: SectionIntro
     how_i_build: SectionIntro

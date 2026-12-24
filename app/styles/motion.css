@@ -289,3 +289,17 @@
     animation: draw-line var(--dur-medium) 760ms cubic-bezier(0.2, 0, 0, 1) both;
   }
 }
+
+/* Recruiter view: both views are in the page, and the early script picks one before it shows. */
+html:not([data-view="recruiter"]) [data-brief],
+html[data-view="recruiter"] [data-full-view] {
+  display: none;
+}
+/* The brief is one screen and holds every contact, so the footer would only make it longer. */
+html[data-view="recruiter"] body:has([data-brief]) > footer {
+  display: none;
+}
+[data-view-change]::view-transition-old(root),
+[data-view-change]::view-transition-new(root) {
+  animation-duration: 240ms;
+}

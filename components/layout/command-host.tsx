@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { track } from "@/lib/analytics";
 import { isTyping, PALETTE_EVENT } from "@/lib/palette";
+import { useViewAnnouncement } from "@/lib/recruiter-view";
 import { useToggleRecruiterView } from "@/lib/use-toggle-recruiter-view";
 
 import type { PaletteData } from "./command-palette";
@@ -17,8 +18,8 @@ const CommandPalette = dynamic(
 /** Listens for the shortcuts. The palette itself loads the first time it opens. */
 export function CommandHost({ data }: { data: PaletteData }) {
   const [open, setOpen] = useState(false);
-  const [on, toggleView] = useToggleRecruiterView();
-  const [changed, setChanged] = useState(false);
+  const [, toggleView] = useToggleRecruiterView();
+  const announcement = useViewAnnouncement();
 
   useEffect(() => {
     const show = () => {
@@ -38,7 +39,6 @@ export function CommandHost({ data }: { data: PaletteData }) {
         event.preventDefault();
         show();
       } else if (key === "r") {
-        setChanged(true);
         toggleView();
       }
     };
@@ -53,7 +53,7 @@ export function CommandHost({ data }: { data: PaletteData }) {
   return (
     <>
       <p role="status" className="sr-only">
-        {changed || on ? `Recruiter view ${on ? "on" : "off"}` : ""}
+        {announcement}
       </p>
       {open && <CommandPalette data={data} onClose={() => setOpen(false)} />}
     </>

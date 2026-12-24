@@ -11,6 +11,8 @@ import { ShowMoreCode } from "@/components/ui/show-more";
 import { getContent, getExcerpt } from "@/lib/content";
 import { splitEmail } from "@/lib/email";
 
+export const HERO_TITLE = "hero-title";
+
 const delay = (ms: number) => ({ "--intro-delay": `${ms}ms` }) as CSSProperties;
 
 /** Who Samir is, what he wants, that he is available, and real code. */
@@ -20,7 +22,7 @@ export function Hero() {
   const [before, after] = hero.headline_second.split(hero.highlight);
 
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-x-clip">
+    <section aria-labelledby={HERO_TITLE} className="relative isolate overflow-x-clip">
       <GridPattern className="h-[44rem]" />
       <div
         aria-hidden
@@ -33,7 +35,7 @@ export function Hero() {
         >
           {hero.eyebrow}
         </p>
-        <h1 id="hero-title" className="type-display-xl">
+        <h1 id={HERO_TITLE} tabIndex={-1} className="type-display-xl outline-none">
           <span className="block overflow-hidden pb-[0.12em]">
             <span className="intro-rise block" style={delay(160)}>
               {hero.headline_first}{" "}
