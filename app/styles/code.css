@@ -1,0 +1,56 @@
+/* Code colours come from the site tokens, so both themes share one set of tokens. */
+:root {
+  --code-keyword: var(--link);
+  --code-string: #9ad8b4;
+  --code-function: var(--yellow-text);
+  --code-constant: #f0b08a;
+  --code-comment: var(--text-subtle);
+}
+
+.light {
+  --code-string: #0b6338;
+  --code-constant: #96400f;
+}
+
+.code-lines {
+  counter-reset: line;
+}
+
+.code-line {
+  display: block;
+  min-height: 1.375rem;
+  padding-inline: 0 1rem;
+  border-inline-start: 2px solid transparent;
+  counter-increment: line;
+}
+
+.code-line::before {
+  display: inline-block;
+  width: 2.75rem;
+  padding-inline-end: 1rem;
+  color: var(--text-subtle);
+  content: counter(line) / "";
+  text-align: end;
+  user-select: none;
+}
+
+.code-line[data-highlight] {
+  border-inline-start-color: var(--yellow);
+  background: color-mix(in srgb, var(--yellow) 10%, transparent);
+}
+
+.tok-k {
+  color: var(--code-keyword);
+}
+.tok-s {
+  color: var(--code-string);
+}
+.tok-f {
+  color: var(--code-function);
+}
+.tok-n {
+  color: var(--code-constant);
+}
+.tok-c {
+  color: var(--code-comment);
+}

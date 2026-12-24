@@ -1,0 +1,122 @@
+/* Motion explains, confirms or directs. Only transform and opacity move. Brief, Part 4.7. */
+
+/* RevealObserver marks what is still below the fold, so nothing is hidden without JavaScript. */
+[data-reveal="waiting"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+[data-reveal="shown"] {
+  animation: reveal var(--dur-large) cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--reveal-index, 0) * 50ms);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes pulse-dot {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes border-beam {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes time-left {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@utility animate-spin {
+  animation: spin 700ms linear infinite;
+}
+
+@utility animate-fade {
+  animation: fade var(--dur-small) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility animate-pop {
+  animation: pop var(--dur-medium) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility animate-pulse-dot {
+  animation: pulse-dot 2s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+/* Reduced motion: no transforms, only short fades, and looping motion stops. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 150ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal="waiting"] {
+    transform: none;
+  }
+
+  [data-reveal="shown"],
+  .animate-pop {
+    animation-name: fade !important;
+  }
+
+  [data-loop] {
+    animation: none !important;
+  }
+
+  .animate-spin {
+    animation-duration: 1.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

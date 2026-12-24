@@ -1,1 +1,287 @@
 @import "tailwindcss";
+@import "./styles/motion.css";
+@import "./styles/code.css";
+
+@custom-variant light (&:where(.light, .light *));
+
+/* ---------- Tokens: brief, Part 4.3 ---------- */
+
+:root {
+  color-scheme: dark;
+  --bg: #07090f;
+  --surface: #0d111a;
+  --surface-2: #131926;
+  --surface-3: #1a2233;
+  --line: #1e2738;
+  --line-strong: #2a3446;
+  --input-border: #5a6684;
+  --text: #edf1f7;
+  --text-muted: #a3aec2;
+  --text-subtle: #8a95aa;
+  --link: #7ab0ff;
+  --yellow: #ffd43b;
+  --yellow-text: #ffd43b;
+  --python-blue: #3776ab;
+  --success: #3dd68c;
+  --danger: #ff7a7a;
+  --focus: #ffd43b;
+  --on-yellow: #0b0d12;
+  --float-shadow: 0 24px 64px -16px rgb(0 0 0 / 0.55);
+
+  --body-size: 1rem;
+  --python-line: linear-gradient(90deg, var(--python-blue), var(--yellow));
+
+  --dur-micro: 120ms;
+  --dur-small: 200ms;
+  --dur-medium: 320ms;
+  --dur-large: 560ms;
+}
+
+.light {
+  color-scheme: light;
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #f0eee8;
+  --surface-3: #e9e6de;
+  --line: #e6e2d8;
+  --line-strong: #d6d1c4;
+  --input-border: #8c93a3;
+  --text: #0e1116;
+  --text-muted: #4d5566;
+  --text-subtle: #5f677a;
+  --link: #2456b8;
+  --yellow-text: #7a5800;
+  --success: #0f7a45;
+  --danger: #b42318;
+  --focus: #2456b8;
+  --float-shadow: 0 24px 64px -16px rgb(16 24 40 / 0.18);
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --body-size: 1.0625rem;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  .light {
+    --line: var(--input-border);
+    --line-strong: var(--input-border);
+    --text-muted: var(--text);
+    --text-subtle: var(--text);
+  }
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-input: var(--input-border);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+  --color-link: var(--link);
+  --color-yellow: var(--yellow);
+  --color-yellow-text: var(--yellow-text);
+  --color-on-yellow: var(--on-yellow);
+  --color-python-blue: var(--python-blue);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-focus: var(--focus);
+
+  --font-display: var(--font-clash);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --breakpoint-xs: 24.375rem;
+  --breakpoint-2xl: 90rem;
+
+  --shadow-*: initial;
+  --shadow-float: var(--float-shadow);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ---------- Type scale: brief, Part 4.4 ---------- */
+
+@utility type-display-xl {
+  font-family: var(--font-clash);
+  font-size: clamp(2.75rem, 7.2vw, 6.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@utility type-display-l {
+  font-family: var(--font-clash);
+  font-size: clamp(2.125rem, 4.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@utility type-display-m {
+  font-family: var(--font-clash);
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility type-heading {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@utility type-body-l {
+  font-size: 1.1875rem;
+  line-height: 1.875rem;
+  text-wrap: pretty;
+}
+
+@utility type-body {
+  font-size: var(--body-size);
+  line-height: 1.625rem;
+  text-wrap: pretty;
+}
+
+@utility type-small {
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+@utility type-label {
+  font-family: var(--font-geist-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@utility type-mono {
+  font-family: var(--font-geist-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+@utility type-code {
+  font-family: var(--font-geist-mono);
+  font-size: 0.84375rem;
+  line-height: 1.375rem;
+}
+
+/* ---------- Layout: brief, Part 4.5 ---------- */
+
+@utility container-site {
+  width: 100%;
+  max-width: calc(77.5rem + 2 * clamp(1.25rem, 5vw, 4rem));
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+@utility section-gap {
+  padding-block: 3rem;
+
+  @media (min-width: 64rem) {
+    padding-block: 5rem;
+  }
+}
+
+@utility grid-site {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1rem;
+
+  @media (min-width: 48rem) {
+    column-gap: 1.5rem;
+  }
+}
+
+@utility prose-width {
+  max-width: 66ch;
+}
+
+/* A link that covers its card, so the whole card is one target with one name. */
+@utility cover-link {
+  &::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    content: "";
+  }
+}
+
+/* ---------- Base ---------- */
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-geist);
+    font-size: var(--body-size);
+    line-height: 1.625rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Static film grain at 3%. */
+  body::before {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    content: "";
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--yellow);
+    color: var(--on-yellow);
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :target {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@media print {
+  body::before {
+    display: none;
+  }
+}

@@ -1,4 +1,4 @@
-// Downloads the two Clash Display weights the site uses into fonts/clash/.
+// Downloads the Clash Display weight the site uses into fonts/clash/.
 //
 // The ITF Free Font License allows self-hosting on your own site, but not sharing the
 // files through a repository. So they are fetched at install time and ignored by Git.
@@ -9,10 +9,6 @@ import path from "node:path";
 
 const CDN = "https://cdn.fontshare.com/wf";
 const FONTS = [
-  {
-    file: "ClashDisplay-Medium.woff2",
-    url: `${CDN}/2GQIT54GKQY3JRFTSHS4ARTRNRQISSAA/3CIP5EBHRRHE5FVQU3VFROPUERNDSTDF/JTSL5QESUXATU47LCPUNHZQBDDIWDOSW.woff2`,
-  },
   {
     file: "ClashDisplay-Semibold.woff2",
     url: `${CDN}/FPDAZ2S6SW4QMSRIIKNNGTPM6VIXYMKO/5HNPQ453FRLIQWV2FNOBUU3FKTDZQVSG/Z3MGHFHX6DCTLQ55LJYRJ5MDCZPMFZU6.woff2`,

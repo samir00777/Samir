@@ -1,16 +1,31 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+
+import { ThemeProvider } from "@/components/layout/theme-provider";
+import { fontVariables } from "@/lib/fonts";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Samir Karavadara — Python Backend Developer",
+  title: {
+    default: "Samir Karavadara — Python Backend Developer",
+    template: "%s — Samir Karavadara",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#07090f" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f6f2" },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en-IN">
-      <body>{children}</body>
+    <html lang="en-IN" className={fontVariables} suppressHydrationWarning>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }
