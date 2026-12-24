@@ -1,0 +1,86 @@
+import { expect, test } from "@playwright/test";
+
+import { expectAccessible, expectNoSidewaysScroll, readToTheEnd } from "./helpers";
+
+test("a recruiter sees role, availability, résumé and email at once", async ({
+  page,
+  isMobile,
+}) => {
+  if (!isMobile) await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/");
+  const screens = isMobile ? 2 : 1;
+  const height = page.viewportSize()?.height ?? 0;
+  const hero = page.locator("section").first();
+  for (const target of [
+    hero.getByText("Python backend developer · Ahmedabad, India"),
+    hero.getByText("Open to Python backend internships · Remote or Ahmedabad"),
+    hero.getByRole("link", { name: "Download résumé" }),
+    hero.getByRole("button", { name: /copy email address/ }),
+  ]) {
+    const box = await target.boundingBox();
+    expect(box).not.toBeNull();
+    expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(height * screens);
+  }
+});
+
+for (const colorScheme of ["dark", "light"] as const) {
+  test(`the whole home page is accessible in ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/");
+    await readToTheEnd(page);
+    await expectNoSidewaysScroll(page);
+    await expectAccessible(page);
+  });
+}
+
+test("the opening motion plays once per session and ends quickly", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-intro", "");
+  const longest = await page.evaluate(() =>
+    Math.max(
+      ...document
+        .getAnimations()
+        .filter(({ effect }) => {
+          const target = effect instanceof KeyframeEffect ? effect.target : null;
+          return target?.matches('[class*="intro-"], .highlighter');
+        })
+        .map((animation) => animation.effect?.getComputedTiming())
+        .filter((timing) => timing && Number.isFinite(Number(timing.endTime)))
+        .map((timing) => Number(timing?.endTime)),
+    ),
+  );
+  expect(longest).toBeLessThanOrEqual(1200);
+  await page.reload();
+  await expect(page.locator("html")).not.toHaveAttribute("data-intro");
+});
+
+test("nothing moves the page while it loads and the code tabs rotate", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForTimeout(8500);
+  const shift = await page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        new PerformanceObserver((list) => {
+          resolve(
+            list
+              .getEntries()
+              .reduce((sum, entry) => sum + (entry as unknown as { value: number }).value, 0),
+          );
+        }).observe({ type: "layout-shift", buffered: true });
+        setTimeout(() => resolve(0), 500);
+      }),
+  );
+  expect(shift).toBeLessThanOrEqual(0.02);
+});
+
+test("a skill shows where it was used", async ({ page }) => {
+  await page.goto("/");
+  const chip = page.getByRole("button", { name: "Razorpay payments" });
+  await chip.click();
+  const panel = page.getByRole("group", { name: "Where I used Razorpay payments" });
+  await expect(panel.getByRole("link", { name: "PreLoved" })).toBeVisible();
+  await expectNoSidewaysScroll(page);
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(chip).toBeFocused();
+});

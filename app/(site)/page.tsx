@@ -1,12 +1,21 @@
-import { getContent } from "@/lib/content";
+import { Experience } from "@/components/sections/experience";
+import { Faq } from "@/components/sections/faq";
+import { Hero } from "@/components/sections/hero";
+import { HowIBuild } from "@/components/sections/how-i-build";
+import { ProofStrip } from "@/components/sections/proof-strip";
+import { SelectedWork } from "@/components/sections/selected-work";
+import { Toolbox } from "@/components/sections/toolbox";
 
 export default function HomePage() {
-  const { hero } = getContent("home");
   return (
-    <section className="container-site section-gap">
-      <h1 className="type-display-xl">
-        {hero.headline_first} {hero.headline_second}
-      </h1>
-    </section>
+    <>
+      <Hero />
+      <ProofStrip />
+      <SelectedWork />
+      <HowIBuild />
+      <Toolbox />
+      <Experience />
+      <Faq />
+    </>
   );
 }
