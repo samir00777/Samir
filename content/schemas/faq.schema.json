@@ -1,0 +1,30 @@
+{
+  "$defs": {
+    "FaqItem": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "answer": {
+          "minLength": 1,
+          "title": "Answer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question",
+        "answer"
+      ],
+      "title": "FaqItem",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/FaqItem"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

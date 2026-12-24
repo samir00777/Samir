@@ -1,0 +1,430 @@
+{
+  "$defs": {
+    "Architecture": {
+      "additionalProperties": false,
+      "properties": {
+        "explanation": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Explanation",
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/ArchitectureNode"
+          },
+          "minItems": 2,
+          "title": "Nodes",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/ArchitectureEdge"
+          },
+          "minItems": 1,
+          "title": "Edges",
+          "type": "array"
+        }
+      },
+      "required": [
+        "explanation",
+        "nodes",
+        "edges"
+      ],
+      "title": "Architecture",
+      "type": "object"
+    },
+    "ArchitectureEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "To",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "ArchitectureEdge",
+      "type": "object"
+    },
+    "ArchitectureNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "icon": {
+          "enum": [
+            "user",
+            "browser",
+            "credit-card",
+            "webhook",
+            "shield-check",
+            "database",
+            "star",
+            "search",
+            "shopping-cart",
+            "package",
+            "file-text",
+            "layers",
+            "mail",
+            "list",
+            "mic",
+            "cpu",
+            "monitor",
+            "server"
+          ],
+          "title": "Icon",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "icon"
+      ],
+      "title": "ArchitectureNode",
+      "type": "object"
+    },
+    "Metric": {
+      "additionalProperties": false,
+      "description": "A number on the site. It cannot exist without its receipt.",
+      "properties": {
+        "value": {
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "receipt": {
+          "$ref": "#/$defs/Receipt"
+        }
+      },
+      "required": [
+        "value",
+        "label",
+        "receipt"
+      ],
+      "title": "Metric",
+      "type": "object"
+    },
+    "Receipt": {
+      "additionalProperties": false,
+      "description": "Where the proof of a claim lives. `url` is null when the code is private.",
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "pattern": "^(https://\\S+|/\\S*)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        }
+      },
+      "required": [
+        "label",
+        "path",
+        "url"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    },
+    "Repo": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "anyOf": [
+            {
+              "pattern": "^https://\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        },
+        "public": {
+          "title": "Public",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "url",
+        "public"
+      ],
+      "title": "Repo",
+      "type": "object"
+    },
+    "Screenshot": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "pattern": "^/work/\\S+\\.(avif|webp|png)$",
+          "title": "Src",
+          "type": "string"
+        },
+        "alt": {
+          "minLength": 15,
+          "title": "Alt",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "src",
+        "alt",
+        "width",
+        "height"
+      ],
+      "title": "Screenshot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Slug",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "outcome": {
+      "minLength": 1,
+      "title": "Outcome",
+      "type": "string"
+    },
+    "description": {
+      "maxLength": 155,
+      "minLength": 50,
+      "title": "Description",
+      "type": "string"
+    },
+    "published": {
+      "title": "Published",
+      "type": "boolean"
+    },
+    "depth": {
+      "enum": [
+        "full",
+        "short"
+      ],
+      "title": "Depth",
+      "type": "string"
+    },
+    "types": {
+      "items": {
+        "enum": [
+          "major",
+          "internship",
+          "client",
+          "personal"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Types",
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "in_progress",
+        "complete",
+        "foundation"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "featured": {
+      "title": "Featured",
+      "type": "boolean"
+    },
+    "order": {
+      "minimum": 1,
+      "title": "Order",
+      "type": "integer"
+    },
+    "year": {
+      "maximum": 2100,
+      "minimum": 2024,
+      "title": "Year",
+      "type": "integer"
+    },
+    "role": {
+      "minLength": 1,
+      "title": "Role",
+      "type": "string"
+    },
+    "timeline": {
+      "minLength": 1,
+      "title": "Timeline",
+      "type": "string"
+    },
+    "stack": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Stack",
+      "type": "array"
+    },
+    "tags": {
+      "items": {
+        "enum": [
+          "django",
+          "fastapi",
+          "flask",
+          "payments",
+          "auth",
+          "testing",
+          "frontend",
+          "java",
+          "python"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Tags",
+      "type": "array"
+    },
+    "key_facts": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Key Facts",
+      "type": "array"
+    },
+    "repo": {
+      "$ref": "#/$defs/Repo"
+    },
+    "live": {
+      "anyOf": [
+        {
+          "pattern": "^https://\\S+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Live"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/Metric"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "architecture": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Architecture"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "screenshots": {
+      "items": {
+        "$ref": "#/$defs/Screenshot"
+      },
+      "title": "Screenshots",
+      "type": "array"
+    }
+  },
+  "required": [
+    "slug",
+    "title",
+    "outcome",
+    "description",
+    "published",
+    "depth",
+    "types",
+    "status",
+    "featured",
+    "order",
+    "year",
+    "role",
+    "timeline",
+    "stack",
+    "tags",
+    "key_facts",
+    "repo",
+    "live",
+    "metrics",
+    "architecture",
+    "screenshots"
+  ],
+  "title": "Project",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

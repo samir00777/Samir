@@ -1,0 +1,189 @@
+{
+  "$defs": {
+    "AboutPage": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 155,
+          "title": "Description",
+          "type": "string"
+        },
+        "lead": {
+          "minLength": 1,
+          "title": "Lead",
+          "type": "string"
+        },
+        "story": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Story",
+          "type": "array"
+        },
+        "timeline": {
+          "items": {
+            "$ref": "#/$defs/TimelineEntry"
+          },
+          "title": "Timeline",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "lead",
+        "story",
+        "timeline"
+      ],
+      "title": "AboutPage",
+      "type": "object"
+    },
+    "SimplePage": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 155,
+          "title": "Description",
+          "type": "string"
+        },
+        "lead": {
+          "minLength": 1,
+          "title": "Lead",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "lead"
+      ],
+      "title": "SimplePage",
+      "type": "object"
+    },
+    "TimelineEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "when": {
+          "minLength": 1,
+          "title": "When",
+          "type": "string"
+        },
+        "what": {
+          "minLength": 1,
+          "title": "What",
+          "type": "string"
+        }
+      },
+      "required": [
+        "when",
+        "what"
+      ],
+      "title": "TimelineEntry",
+      "type": "object"
+    },
+    "UsesItem": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "what": {
+          "minLength": 1,
+          "title": "What",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "what"
+      ],
+      "title": "UsesItem",
+      "type": "object"
+    },
+    "UsesPage": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 155,
+          "title": "Description",
+          "type": "string"
+        },
+        "lead": {
+          "minLength": 1,
+          "title": "Lead",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/UsesItem"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "lead",
+        "items"
+      ],
+      "title": "UsesPage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "about": {
+      "$ref": "#/$defs/AboutPage"
+    },
+    "work": {
+      "$ref": "#/$defs/SimplePage"
+    },
+    "resume": {
+      "$ref": "#/$defs/SimplePage"
+    },
+    "now": {
+      "$ref": "#/$defs/SimplePage"
+    },
+    "notes": {
+      "$ref": "#/$defs/SimplePage"
+    },
+    "uses": {
+      "$ref": "#/$defs/UsesPage"
+    },
+    "contact": {
+      "$ref": "#/$defs/SimplePage"
+    }
+  },
+  "required": [
+    "about",
+    "work",
+    "resume",
+    "now",
+    "notes",
+    "uses",
+    "contact"
+  ],
+  "title": "Pages",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

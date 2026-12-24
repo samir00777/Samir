@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "Receipt": {
+      "additionalProperties": false,
+      "description": "Where the proof of a claim lives. `url` is null when the code is private.",
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "pattern": "^(https://\\S+|/\\S*)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        }
+      },
+      "required": [
+        "label",
+        "path",
+        "url"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    },
+    "Skill": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "projects": {
+          "default": [],
+          "items": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Projects",
+          "type": "array"
+        },
+        "receipt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Receipt"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Skill",
+      "type": "object"
+    },
+    "SkillGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "minLength": 1,
+          "title": "Group",
+          "type": "string"
+        },
+        "skills": {
+          "items": {
+            "$ref": "#/$defs/Skill"
+          },
+          "minItems": 1,
+          "title": "Skills",
+          "type": "array"
+        }
+      },
+      "required": [
+        "group",
+        "skills"
+      ],
+      "title": "SkillGroup",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "logos": {
+      "items": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "title": "Logos",
+      "type": "array"
+    },
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/SkillGroup"
+      },
+      "title": "Groups",
+      "type": "array"
+    },
+    "learning_now": {
+      "minLength": 1,
+      "title": "Learning Now",
+      "type": "string"
+    }
+  },
+  "required": [
+    "logos",
+    "groups",
+    "learning_now"
+  ],
+  "title": "Skills",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

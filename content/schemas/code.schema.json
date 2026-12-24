@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "CodeExcerpt": {
+      "additionalProperties": false,
+      "description": "A piece of code shown on the site. The code itself is content/code/<id>.txt.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "tab": {
+          "minLength": 1,
+          "title": "Tab",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "python",
+            "typescript",
+            "java"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "project": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Project",
+          "type": "string"
+        },
+        "accessible_label": {
+          "minLength": 1,
+          "title": "Accessible Label",
+          "type": "string"
+        },
+        "illustration": {
+          "title": "Illustration",
+          "type": "boolean"
+        },
+        "highlight": {
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": "Highlight",
+          "type": "array"
+        },
+        "receipt": {
+          "$ref": "#/$defs/Receipt"
+        }
+      },
+      "required": [
+        "id",
+        "tab",
+        "language",
+        "project",
+        "accessible_label",
+        "illustration",
+        "highlight",
+        "receipt"
+      ],
+      "title": "CodeExcerpt",
+      "type": "object"
+    },
+    "Receipt": {
+      "additionalProperties": false,
+      "description": "Where the proof of a claim lives. `url` is null when the code is private.",
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "pattern": "^(https://\\S+|/\\S*)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        }
+      },
+      "required": [
+        "label",
+        "path",
+        "url"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/CodeExcerpt"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "updated": {
+      "minLength": 1,
+      "title": "Updated",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "updated",
+    "items"
+  ],
+  "title": "Now",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

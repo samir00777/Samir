@@ -1,0 +1,42 @@
+{
+  "$defs": {
+    "Education": {
+      "additionalProperties": false,
+      "properties": {
+        "degree": {
+          "minLength": 1,
+          "title": "Degree",
+          "type": "string"
+        },
+        "school": {
+          "minLength": 1,
+          "title": "School",
+          "type": "string"
+        },
+        "place": {
+          "minLength": 1,
+          "title": "Place",
+          "type": "string"
+        },
+        "period": {
+          "minLength": 1,
+          "title": "Period",
+          "type": "string"
+        }
+      },
+      "required": [
+        "degree",
+        "school",
+        "place",
+        "period"
+      ],
+      "title": "Education",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Education"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

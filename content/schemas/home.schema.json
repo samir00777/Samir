@@ -1,0 +1,399 @@
+{
+  "$defs": {
+    "Architecture": {
+      "additionalProperties": false,
+      "properties": {
+        "explanation": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Explanation",
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/ArchitectureNode"
+          },
+          "minItems": 2,
+          "title": "Nodes",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/ArchitectureEdge"
+          },
+          "minItems": 1,
+          "title": "Edges",
+          "type": "array"
+        }
+      },
+      "required": [
+        "explanation",
+        "nodes",
+        "edges"
+      ],
+      "title": "Architecture",
+      "type": "object"
+    },
+    "ArchitectureEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "To",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "ArchitectureEdge",
+      "type": "object"
+    },
+    "ArchitectureNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "icon": {
+          "enum": [
+            "user",
+            "browser",
+            "credit-card",
+            "webhook",
+            "shield-check",
+            "database",
+            "star",
+            "search",
+            "shopping-cart",
+            "package",
+            "file-text",
+            "layers",
+            "mail",
+            "list",
+            "mic",
+            "cpu",
+            "monitor",
+            "server"
+          ],
+          "title": "Icon",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "icon"
+      ],
+      "title": "ArchitectureNode",
+      "type": "object"
+    },
+    "Hero": {
+      "additionalProperties": false,
+      "properties": {
+        "eyebrow": {
+          "minLength": 1,
+          "title": "Eyebrow",
+          "type": "string"
+        },
+        "headline_first": {
+          "minLength": 1,
+          "title": "Headline First",
+          "type": "string"
+        },
+        "headline_second": {
+          "minLength": 1,
+          "title": "Headline Second",
+          "type": "string"
+        },
+        "highlight": {
+          "minLength": 1,
+          "title": "Highlight",
+          "type": "string"
+        },
+        "copy": {
+          "minLength": 1,
+          "title": "Copy",
+          "type": "string"
+        },
+        "excerpts": {
+          "items": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Excerpts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "eyebrow",
+        "headline_first",
+        "headline_second",
+        "highlight",
+        "copy",
+        "excerpts"
+      ],
+      "title": "Hero",
+      "type": "object"
+    },
+    "Metric": {
+      "additionalProperties": false,
+      "description": "A number on the site. It cannot exist without its receipt.",
+      "properties": {
+        "value": {
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "receipt": {
+          "$ref": "#/$defs/Receipt"
+        }
+      },
+      "required": [
+        "value",
+        "label",
+        "receipt"
+      ],
+      "title": "Metric",
+      "type": "object"
+    },
+    "Receipt": {
+      "additionalProperties": false,
+      "description": "Where the proof of a claim lives. `url` is null when the code is private.",
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "pattern": "^(https://\\S+|/\\S*)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        }
+      },
+      "required": [
+        "label",
+        "path",
+        "url"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "copy": {
+          "minLength": 1,
+          "title": "Copy",
+          "type": "string"
+        },
+        "short": {
+          "minLength": 1,
+          "title": "Short",
+          "type": "string"
+        },
+        "receipts": {
+          "items": {
+            "$ref": "#/$defs/Receipt"
+          },
+          "minItems": 1,
+          "title": "Receipts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "copy",
+        "short",
+        "receipts"
+      ],
+      "title": "Rule",
+      "type": "object"
+    },
+    "SectionIntro": {
+      "additionalProperties": false,
+      "properties": {
+        "eyebrow": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eyebrow"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "intro": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intro"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "SectionIntro",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "hero": {
+      "$ref": "#/$defs/Hero"
+    },
+    "stats": {
+      "items": {
+        "$ref": "#/$defs/Metric"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "title": "Stats",
+      "type": "array"
+    },
+    "selected_work": {
+      "$ref": "#/$defs/SectionIntro"
+    },
+    "how_i_build": {
+      "$ref": "#/$defs/SectionIntro"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/Rule"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "title": "Rules",
+      "type": "array"
+    },
+    "request_flow": {
+      "$ref": "#/$defs/Architecture"
+    },
+    "toolbox": {
+      "$ref": "#/$defs/SectionIntro"
+    },
+    "experience": {
+      "$ref": "#/$defs/SectionIntro"
+    },
+    "github": {
+      "$ref": "#/$defs/SectionIntro"
+    },
+    "api": {
+      "$ref": "#/$defs/SectionIntro"
+    },
+    "ask": {
+      "$ref": "#/$defs/SectionIntro"
+    },
+    "ask_placeholder": {
+      "minLength": 1,
+      "title": "Ask Placeholder",
+      "type": "string"
+    },
+    "ask_suggestions": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Ask Suggestions",
+      "type": "array"
+    },
+    "faq": {
+      "$ref": "#/$defs/SectionIntro"
+    },
+    "closing": {
+      "minLength": 1,
+      "title": "Closing",
+      "type": "string"
+    }
+  },
+  "required": [
+    "hero",
+    "stats",
+    "selected_work",
+    "how_i_build",
+    "rules",
+    "request_flow",
+    "toolbox",
+    "experience",
+    "github",
+    "api",
+    "ask",
+    "ask_placeholder",
+    "ask_suggestions",
+    "faq",
+    "closing"
+  ],
+  "title": "Home",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

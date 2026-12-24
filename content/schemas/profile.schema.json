@@ -1,0 +1,145 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "short_name": {
+      "minLength": 1,
+      "title": "Short Name",
+      "type": "string"
+    },
+    "monogram": {
+      "minLength": 1,
+      "title": "Monogram",
+      "type": "string"
+    },
+    "role": {
+      "minLength": 1,
+      "title": "Role",
+      "type": "string"
+    },
+    "stack_line": {
+      "minLength": 1,
+      "title": "Stack Line",
+      "type": "string"
+    },
+    "location": {
+      "minLength": 1,
+      "title": "Location",
+      "type": "string"
+    },
+    "city": {
+      "minLength": 1,
+      "title": "City",
+      "type": "string"
+    },
+    "time_zone": {
+      "minLength": 1,
+      "title": "Time Zone",
+      "type": "string"
+    },
+    "utc_label": {
+      "minLength": 1,
+      "title": "Utc Label",
+      "type": "string"
+    },
+    "status": {
+      "minLength": 1,
+      "title": "Status",
+      "type": "string"
+    },
+    "open_to": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Open To",
+      "type": "array"
+    },
+    "availability": {
+      "minLength": 1,
+      "title": "Availability",
+      "type": "string"
+    },
+    "availability_short": {
+      "minLength": 1,
+      "title": "Availability Short",
+      "type": "string"
+    },
+    "email": {
+      "format": "email",
+      "title": "Email",
+      "type": "string"
+    },
+    "phone": {
+      "minLength": 1,
+      "title": "Phone",
+      "type": "string"
+    },
+    "github": {
+      "pattern": "^https://\\S+$",
+      "title": "Github",
+      "type": "string"
+    },
+    "linkedin": {
+      "pattern": "^https://\\S+$",
+      "title": "Linkedin",
+      "type": "string"
+    },
+    "site_repo": {
+      "pattern": "^https://\\S+$",
+      "title": "Site Repo",
+      "type": "string"
+    },
+    "resume_pdf": {
+      "pattern": "^(https://\\S+|/\\S*)$",
+      "title": "Resume Pdf",
+      "type": "string"
+    },
+    "pitch": {
+      "minLength": 1,
+      "title": "Pitch",
+      "type": "string"
+    },
+    "bio": {
+      "minLength": 1,
+      "title": "Bio",
+      "type": "string"
+    },
+    "recruiter_summary": {
+      "maxLength": 300,
+      "title": "Recruiter Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "short_name",
+    "monogram",
+    "role",
+    "stack_line",
+    "location",
+    "city",
+    "time_zone",
+    "utc_label",
+    "status",
+    "open_to",
+    "availability",
+    "availability_short",
+    "email",
+    "phone",
+    "github",
+    "linkedin",
+    "site_repo",
+    "resume_pdf",
+    "pitch",
+    "bio",
+    "recruiter_summary"
+  ],
+  "title": "Profile",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
