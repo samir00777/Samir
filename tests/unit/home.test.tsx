@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 
-import HomePage from "@/app/page";
+import HomePage from "@/app/(site)/page";
 
-it("shows who the site belongs to", () => {
+it("says what Samir does in the headline", () => {
   render(<HomePage />);
-  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Samir Karavadara");
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("I build Python backends");
 });
