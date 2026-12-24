@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-import { expectAccessible, expectNoSidewaysScroll, readToTheEnd } from "./helpers";
+import {
+  expectAllSections,
+  expectAccessible,
+  expectNoSidewaysScroll,
+  readToTheEnd,
+} from "./helpers";
 
 test("a recruiter sees role, availability, résumé and email at once", async ({
   page,
@@ -83,4 +88,15 @@ test("a skill shows where it was used", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
   await expect(chip).toBeFocused();
+});
+
+test("every section is laid out soon after the page opens, without scrolling", async ({ page }) => {
+  await page.goto("/");
+  await expectAllSections(page);
+  const heights = await page
+    .locator(".section-later")
+    .evaluateAll((all) => all.map((section) => section.getBoundingClientRect().height));
+  expect(heights.length).toBeGreaterThanOrEqual(7);
+  expect(Math.min(...heights)).toBeGreaterThan(200);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
 });
