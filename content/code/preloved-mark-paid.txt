@@ -1,0 +1,18 @@
+def mark_paid(order_id, payment_id, signature=""):
+    with transaction.atomic():
+        pay = Payment.objects.select_for_update().get(razorpay_order_id=order_id)
+        if pay.status == 'paid':
+            return pay
+        pay.status = 'paid'
+        pay.razorpay_payment_id = payment_id
+        pay.razorpay_signature = signature
+        pay.paid_at = timezone.now()
+        pay.save(update_fields=['status', 'razorpay_payment_id', 'razorpay_signature', 'paid_at'])
+
+        ad = pay.ad
+        current_time = timezone.now()
+        start = max(ad.featured_until or current_time, current_time)
+        ad.is_featured = True
+        ad.featured_until = start + timedelta(days=pay.plan.duration_days)
+        ad.save(update_fields=['is_featured', 'featured_until'])
+    return pay

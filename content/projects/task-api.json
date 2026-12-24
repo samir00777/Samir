@@ -1,0 +1,105 @@
+{
+  "slug": "task-api",
+  "title": "Task Management REST API",
+  "outcome": "A secure REST API for personal task lists, with JWT login and automatic docs.",
+  "description": "A FastAPI and MySQL task API by Samir Karavadara, with bcrypt password hashing, JWT login and OpenAPI docs.",
+  "published": false,
+  "depth": "full",
+  "types": ["personal"],
+  "status": "complete",
+  "featured": false,
+  "order": 5,
+  "year": 2026,
+  "role": "Developer",
+  "timeline": "2026",
+  "stack": ["FastAPI", "MySQL", "JWT", "bcrypt"],
+  "tags": ["fastapi", "auth", "python"],
+  "key_facts": ["1-hour tokens", "bcrypt passwords", "OpenAPI docs"],
+  "repo": {
+    "url": "https://github.com/samir00777/Task-Management-REST-API-using-FastAPI-MySQL-and-JWT.",
+    "public": true
+  },
+  "live": null,
+  "metrics": [
+    {
+      "value": "1 hour",
+      "label": "Until a token expires",
+      "receipt": {
+        "label": "Login",
+        "path": "app.py",
+        "url": "https://github.com/samir00777/Task-Management-REST-API-using-FastAPI-MySQL-and-JWT./blob/main/app.py"
+      }
+    },
+    {
+      "value": "HS256",
+      "label": "Token signature",
+      "receipt": {
+        "label": "Login",
+        "path": "app.py",
+        "url": "https://github.com/samir00777/Task-Management-REST-API-using-FastAPI-MySQL-and-JWT./blob/main/app.py"
+      }
+    },
+    {
+      "value": "4",
+      "label": "Endpoints",
+      "receipt": {
+        "label": "Routes",
+        "path": "app.py",
+        "url": "https://github.com/samir00777/Task-Management-REST-API-using-FastAPI-MySQL-and-JWT./blob/main/app.py"
+      }
+    }
+  ],
+  "architecture": {
+    "explanation": [
+      "A login returns a signed token. Every task request carries it, and the user id inside decides which rows it may touch."
+    ],
+    "nodes": [
+      {
+        "id": "client",
+        "label": "Client",
+        "icon": "user"
+      },
+      {
+        "id": "login",
+        "label": "Login",
+        "icon": "shield-check"
+      },
+      {
+        "id": "token",
+        "label": "JWT, 1 hour",
+        "icon": "file-text"
+      },
+      {
+        "id": "api",
+        "label": "Task endpoints",
+        "icon": "server"
+      },
+      {
+        "id": "db",
+        "label": "MySQL",
+        "icon": "database"
+      }
+    ],
+    "edges": [
+      {
+        "from": "client",
+        "to": "login"
+      },
+      {
+        "from": "login",
+        "to": "token",
+        "label": "bcrypt check"
+      },
+      {
+        "from": "token",
+        "to": "api"
+      },
+      {
+        "from": "api",
+        "to": "db",
+        "label": "own rows only"
+      }
+    ]
+  },
+  "screenshots": []
+}

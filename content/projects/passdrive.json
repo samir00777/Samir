@@ -1,0 +1,124 @@
+{
+  "slug": "passdrive",
+  "title": "PassDrive",
+  "outcome": "The public website of a UK driving-school platform, in React and TypeScript, with an API client ready for Django REST.",
+  "description": "PassDrive by Samir Karavadara: a React and TypeScript driving-school website with a postcode checker, CI and a Django-ready API client.",
+  "published": true,
+  "depth": "full",
+  "types": ["internship"],
+  "status": "foundation",
+  "featured": false,
+  "order": 7,
+  "year": 2026,
+  "role": "Python Django developer (intern)",
+  "timeline": "2026",
+  "stack": ["React", "TypeScript", "Tailwind CSS", "GitHub Actions"],
+  "tags": ["frontend", "testing"],
+  "key_facts": ["Django-ready API client", "Postcode checker", "CI on every push"],
+  "repo": {
+    "url": "https://github.com/samir00777/PassDrive-UK-Driving-School-Management-System",
+    "public": true
+  },
+  "live": null,
+  "metrics": [
+    {
+      "value": "9",
+      "label": "Pages",
+      "receipt": {
+        "label": "Routes",
+        "path": "PassDrive · src/App.tsx",
+        "url": "https://github.com/samir00777/PassDrive-UK-Driving-School-Management-System/blob/14bda6f1d08c4c3ad373248a2acdc345cdfd6aff/web/public-website/src/App.tsx#L47-L55"
+      }
+    },
+    {
+      "value": "3",
+      "label": "Checks on every push: lint, tests, build",
+      "receipt": {
+        "label": "Workflow",
+        "path": "PassDrive · public-website-ci.yml",
+        "url": "https://github.com/samir00777/PassDrive-UK-Driving-School-Management-System/blob/14bda6f1d08c4c3ad373248a2acdc345cdfd6aff/.github/workflows/public-website-ci.yml"
+      }
+    },
+    {
+      "value": "4",
+      "label": "Regions in the postcode checker",
+      "receipt": {
+        "label": "Coverage",
+        "path": "PassDrive · src/data/areas.ts",
+        "url": "https://github.com/samir00777/PassDrive-UK-Driving-School-Management-System/blob/14bda6f1d08c4c3ad373248a2acdc345cdfd6aff/web/public-website/src/data/areas.ts"
+      }
+    }
+  ],
+  "architecture": {
+    "explanation": [
+      "The website talks to one small API client, which already speaks Django’s language: cookies, CSRF tokens and JSON errors.",
+      "The Django REST backend and the student, staff and admin panels are planned, not built."
+    ],
+    "nodes": [
+      {
+        "id": "visitor",
+        "label": "Visitor",
+        "icon": "user"
+      },
+      {
+        "id": "site",
+        "label": "React website",
+        "icon": "browser"
+      },
+      {
+        "id": "client",
+        "label": "API client",
+        "icon": "layers"
+      },
+      {
+        "id": "proxy",
+        "label": "Development proxy",
+        "icon": "webhook"
+      },
+      {
+        "id": "django",
+        "label": "Django REST (planned)",
+        "icon": "server"
+      }
+    ],
+    "edges": [
+      {
+        "from": "visitor",
+        "to": "site"
+      },
+      {
+        "from": "site",
+        "to": "client"
+      },
+      {
+        "from": "client",
+        "to": "proxy",
+        "label": "CSRF token"
+      },
+      {
+        "from": "proxy",
+        "to": "django"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "src": "/work/passdrive/home.webp",
+      "alt": "PassDrive home page with the postcode checker in the hero",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/work/passdrive/areas.webp",
+      "alt": "PassDrive page of covered areas with the postcode coverage checker",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/work/passdrive/lessons.webp",
+      "alt": "PassDrive page of driving lessons and prices",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

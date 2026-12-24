@@ -1,0 +1,52 @@
+## The problem
+
+A blood bank must know its stock for every blood group, record donations and decide on patient requests quickly.
+
+At the same time, each person may see only what their role allows.
+
+## What I built
+
+- **Three roles.** Admins, donors and patients have separate dashboards, and access is checked on the server.
+- **Stock management.** Units for 8 blood groups, which only the admin can change.
+- **Requests and donations.** Both carry a status: Pending, Approved or Rejected. Patients see their history in pages.
+- **Password reset.** A 6-digit code by email that expires after 10 minutes.
+- **Atomic registration.** The user and the profile are created together, or neither is.
+- **Test data.** A management command fills the request table with examples.
+
+## Architecture
+
+<ArchitectureDiagram />
+
+## The hard part: Testing every role and workflow
+
+Every rule here has a wrong way in: a donor opening a patient’s page, an old code, a patient reading someone else’s request. Each of them has a test.
+
+This one checks that a correct code is refused once it is more than 10 minutes old:
+
+<Code id="blood-bank-expired-test" />
+
+And this is the check it protects:
+
+<Code id="blood-bank-code-expiry" />
+
+## Testing and quality
+
+The 75 tests use Django’s TestCase. By area:
+
+- 26 for email codes and password reset
+- 16 for blood requests and donations
+- 12 for registration
+- 8 for dashboards and access
+- 6 for stock, 6 for login and logout, and 1 for the home page
+
+All 75 passed on 24 December 2026.
+
+## What I learned
+
+- Writing a test for each workflow made role bugs show up early.
+
+## What I’d do next
+
+- Generate the codes with Python’s `secrets` module instead of `random`.
+- Approve and reject requests from the staff pages, and update the stock in the same step.
+- CI with GitHub Actions, PostgreSQL, and a live demo with seeded data.

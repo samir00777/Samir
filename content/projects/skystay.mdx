@@ -1,0 +1,18 @@
+## The problem
+
+A guest wants to know the full price before paying, and a room must never be sold twice for the same night.
+
+## What I built
+
+- **Room search.** Filters for dates, guests, room type and price.
+- **Booking checks.** No past dates, no double booking and no more guests than the room allows.
+- **Full price.** Room, package, discount and 18% GST, saved with the booking.
+- **Payment and invoice.** Razorpay checkout with a signature check on the server, and a PDF invoice by email.
+
+## Architecture
+
+<ArchitectureDiagram />
+
+## The hard part: Never selling the same room twice
+
+An unpaid booking holds the room for 15 minutes. After that, the room is free again.

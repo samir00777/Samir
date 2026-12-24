@@ -1,0 +1,115 @@
+{
+  "slug": "secure-complaint",
+  "title": "Secure Complaint",
+  "outcome": "A college complaint portal where complaints reach the right authority, in order.",
+  "description": "Secure Complaint by Samir Karavadara: a Flask and Supabase portal that routes college complaints and handles the oldest first.",
+  "published": true,
+  "depth": "full",
+  "types": ["personal"],
+  "status": "complete",
+  "featured": false,
+  "order": 8,
+  "year": 2026,
+  "role": "Developer",
+  "timeline": "2026",
+  "stack": ["Flask", "Supabase (PostgreSQL)", "SMTP"],
+  "tags": ["flask", "auth", "python"],
+  "key_facts": ["3 roles", "Email code login", "Oldest complaint first"],
+  "repo": {
+    "url": null,
+    "public": false
+  },
+  "live": null,
+  "metrics": [
+    {
+      "value": "3",
+      "label": "Roles: student, teacher, head",
+      "receipt": {
+        "label": "Login",
+        "path": "app.py",
+        "url": null
+      }
+    },
+    {
+      "value": "2",
+      "label": "Ways to log in: phone or email",
+      "receipt": {
+        "label": "Login",
+        "path": "app.py",
+        "url": null
+      }
+    },
+    {
+      "value": "3",
+      "label": "People emailed for each complaint",
+      "receipt": {
+        "label": "Emails",
+        "path": "Emaillll.py",
+        "url": null
+      }
+    }
+  ],
+  "architecture": {
+    "explanation": [
+      "A person logs in, writes a complaint and chooses who should handle it.",
+      "The complaint is stored, everyone involved gets an email, and the oldest one is handled first."
+    ],
+    "nodes": [
+      {
+        "id": "person",
+        "label": "Student or teacher",
+        "icon": "user"
+      },
+      {
+        "id": "login",
+        "label": "Login with a code",
+        "icon": "shield-check"
+      },
+      {
+        "id": "complaint",
+        "label": "Complaint",
+        "icon": "file-text"
+      },
+      {
+        "id": "db",
+        "label": "Supabase",
+        "icon": "database"
+      },
+      {
+        "id": "mail",
+        "label": "Emails",
+        "icon": "mail"
+      },
+      {
+        "id": "queue",
+        "label": "Queue",
+        "icon": "list"
+      }
+    ],
+    "edges": [
+      {
+        "from": "person",
+        "to": "login"
+      },
+      {
+        "from": "login",
+        "to": "complaint"
+      },
+      {
+        "from": "complaint",
+        "to": "db"
+      },
+      {
+        "from": "complaint",
+        "to": "mail",
+        "label": "3 people"
+      },
+      {
+        "from": "db",
+        "to": "queue",
+        "label": "oldest first"
+      }
+    ]
+  },
+  "screenshots": []
+}

@@ -1,0 +1,32 @@
+## The problem
+
+A driving school needs a website where learners compare lessons, check whether their area is covered and send a booking enquiry.
+
+It also has to be ready for a Django backend that arrives later.
+
+## What I built
+
+- **Public website.** Lessons, instructors, areas, booking and contact pages in React and TypeScript.
+- **Postcode checker.** It validates UK postcodes and looks up the covered regions.
+- **Consent.** A cookie banner that stores each choice, for UK privacy rules.
+- **API client.** One place for every request, with Django’s CSRF token and cookies handled.
+- **CI and hooks.** GitHub Actions runs lint, tests and the production build. Pre-commit hooks run lint and formatting.
+
+**What is not built yet:** the Django REST backend and the student, staff and admin panels. The repository holds the website and the empty folders for them.
+
+## Architecture
+
+<ArchitectureDiagram />
+
+## The hard part: Connecting a separate React front end to Django safely
+
+Django protects forms with a CSRF token in a cookie. A separate front end has to read that cookie and send the token back in a header, but only for requests that change something.
+
+The client does that in one place, so no page can forget it. In development, a proxy forwards `/api` to Django, so the browser sees one origin.
+
+<Code id="passdrive-api-client" />
+
+## What I’d do next
+
+- Build the Django REST backend for lessons, bookings and enquiries.
+- Test the API client against it, with real CSRF and CORS settings.

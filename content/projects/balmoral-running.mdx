@@ -1,0 +1,38 @@
+## The problem
+
+A running-apparel brand needed an online store where customers find the right product in the right size and colour.
+
+It also needed a portal where approved sellers manage products and orders.
+
+This is a client project in a private repository. I can walk you through it on a call.
+
+## What I built
+
+- **Catalogue.** Products with size and colour variants, collections, a lookbook and press pages.
+- **Smart search.** Live search that understands similar words: “singlet” also finds “tank top”. It checks 9 product fields and suggests results as you type, through a JSON autocomplete API.
+- **Cart service.** A guest’s cart merges into their account at login without losing items. Checkout needs a login, and the API answers 401 to guests.
+- **Atomic checkout.** `transaction.atomic()` creates the order, saves each order item as a snapshot and records the path from viewed to cart to purchased. Customers get printable invoices.
+- **Seller portal.** A custom `@seller_required` decorator admits only sellers the admin has approved. They add, edit and delete products and track orders.
+
+## Architecture
+
+<ArchitectureDiagram />
+
+## The hard part: Merging a guest cart at login without losing items
+
+A visitor fills a cart, then signs in to an account that already has one. Both carts can hold the same product in the same size.
+
+The merge walks through the guest’s items. When the account already has that variant, the quantities are added. When it doesn’t, the item moves over. All of it happens in one transaction, so a failure leaves both carts as they were.
+
+<Code id="balmoral-merge-cart" />
+
+Order items are saved as they were at purchase time. Later changes to the catalogue never rewrite an old order.
+
+## Testing and quality
+
+- 31 automated tests.
+
+## What I learned
+
+- A cart is a small state machine: guest, signed in, checking out, ordered.
+- Good search understands what people mean, not only what they type.

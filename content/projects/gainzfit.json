@@ -1,0 +1,151 @@
+{
+  "slug": "gainzfit",
+  "title": "GainzFit",
+  "outcome": "One platform for a gym chain: members join, check in, book classes and log training, and staff run the business.",
+  "description": "How Samir Karavadara built GainzFit, a Django 5.2 platform for a gym chain with 23 apps, 6 user roles and 1,091 automated tests.",
+  "published": true,
+  "depth": "full",
+  "types": ["major"],
+  "status": "in_progress",
+  "featured": true,
+  "order": 1,
+  "year": 2026,
+  "role": "Developer",
+  "timeline": "2026 to now",
+  "stack": ["Python 3.11", "Django 5.2", "HTMX 2", "Bootstrap 5.3", "Chart.js", "Leaflet"],
+  "tags": ["django", "testing", "auth", "payments", "python"],
+  "key_facts": ["23 Django apps", "1,091 tests", "6 user roles"],
+  "repo": {
+    "url": "https://github.com/samir00777/GYM",
+    "public": true
+  },
+  "live": null,
+  "metrics": [
+    {
+      "value": "23",
+      "label": "Django apps",
+      "receipt": {
+        "label": "apps/",
+        "path": "GYM · apps/",
+        "url": "https://github.com/samir00777/GYM/tree/f874232a448da85edc277f6fe6aa1f4e7dd29580/apps"
+      }
+    },
+    {
+      "value": "1,091",
+      "label": "Automated tests, all passing",
+      "receipt": {
+        "label": "Test it",
+        "path": "GYM · README.md",
+        "url": "https://github.com/samir00777/GYM/blob/f874232a448da85edc277f6fe6aa1f4e7dd29580/README.md#test-it"
+      }
+    },
+    {
+      "value": "226",
+      "label": "URL routes, without the admin tables",
+      "receipt": {
+        "label": "Project URLs",
+        "path": "GYM · GainzFit/urls.py",
+        "url": "https://github.com/samir00777/GYM/blob/f874232a448da85edc277f6fe6aa1f4e7dd29580/GainzFit/urls.py"
+      }
+    },
+    {
+      "value": "6",
+      "label": "User roles, from visitor to admin",
+      "receipt": {
+        "label": "Role",
+        "path": "GYM · apps/accounts/models.py",
+        "url": "https://github.com/samir00777/GYM/blob/f874232a448da85edc277f6fe6aa1f4e7dd29580/apps/accounts/models.py#L42-L47"
+      }
+    }
+  ],
+  "architecture": {
+    "explanation": [
+      "A Django monolith, split into 23 apps that each do one job.",
+      "Templates render on the server, and HTMX swaps in only the part of the page that changed.",
+      "Every view names the roles it lets in, and services change data inside transactions."
+    ],
+    "nodes": [
+      {
+        "id": "browser",
+        "label": "Browser",
+        "icon": "browser"
+      },
+      {
+        "id": "htmx",
+        "label": "HTMX request",
+        "icon": "layers"
+      },
+      {
+        "id": "role",
+        "label": "Role check",
+        "icon": "shield-check"
+      },
+      {
+        "id": "view",
+        "label": "View",
+        "icon": "server"
+      },
+      {
+        "id": "service",
+        "label": "Service",
+        "icon": "package"
+      },
+      {
+        "id": "db",
+        "label": "Database",
+        "icon": "database"
+      }
+    ],
+    "edges": [
+      {
+        "from": "browser",
+        "to": "htmx",
+        "label": "click"
+      },
+      {
+        "from": "htmx",
+        "to": "role"
+      },
+      {
+        "from": "role",
+        "to": "view",
+        "label": "allowed only"
+      },
+      {
+        "from": "view",
+        "to": "service"
+      },
+      {
+        "from": "service",
+        "to": "db",
+        "label": "atomic()"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "src": "/work/gainzfit/home.webp",
+      "alt": "GainzFit home page with buttons to start a free trial or book a tour",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/work/gainzfit/timetable.webp",
+      "alt": "GainzFit weekly class timetable with free places and waitlists",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/work/gainzfit/progress.webp",
+      "alt": "GainzFit progress page with a weight chart over 90 days",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/work/gainzfit/staff.webp",
+      "alt": "GainzFit staff dashboard with today’s key figures",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

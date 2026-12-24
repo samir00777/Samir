@@ -1,0 +1,15 @@
+def fulfil_payment(payment: Payment) -> None:
+    """Deliver what a paid payment is for, write its invoice and tell the member.
+
+    fulfilled_at is set in the same transaction, so a second call does nothing.
+    """
+    from apps.notifications.services import notify
+
+    with transaction.atomic():
+        payment = Payment.objects.select_for_update().get(pk=payment.pk)
+        if payment.status not in Payment.MONEY_IN or payment.fulfilled_at:
+            return
+        _FULFIL[payment.purpose](payment)
+        payment.fulfilled_at = timezone.now()
+        payment.needs_check, payment.failure_reason = False, ""
+        payment.save()

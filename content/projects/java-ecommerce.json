@@ -1,0 +1,30 @@
+{
+  "slug": "java-ecommerce",
+  "title": "Blinkit-style E-commerce",
+  "outcome": "A console store in Java that models browsing, cart, orders and delivery with object-oriented inheritance.",
+  "description": "A Java console store by Samir Karavadara with inheritance, a cart and mini-games that win discounts.",
+  "published": true,
+  "depth": "short",
+  "types": ["personal"],
+  "status": "complete",
+  "featured": false,
+  "order": 11,
+  "year": 2026,
+  "role": "Developer",
+  "timeline": "2026",
+  "stack": ["Java"],
+  "tags": ["java"],
+  "key_facts": [
+    "Object-oriented inheritance",
+    "Mini-games for up to 15% off",
+    "Luhn check for card numbers"
+  ],
+  "repo": {
+    "url": "https://github.com/samir00777/E-commerce",
+    "public": true
+  },
+  "live": null,
+  "metrics": [],
+  "architecture": null,
+  "screenshots": []
+}

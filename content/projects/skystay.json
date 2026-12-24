@@ -1,0 +1,103 @@
+{
+  "slug": "skystay",
+  "title": "SkyStay",
+  "outcome": "A hotel booking website: search rooms by date, see the full price with GST, pay with Razorpay and get a PDF invoice.",
+  "description": "SkyStay, a Django hotel booking site by Samir Karavadara with GST pricing, Razorpay checkout and PDF invoices.",
+  "published": false,
+  "depth": "full",
+  "types": ["major"],
+  "status": "in_progress",
+  "featured": false,
+  "order": 6,
+  "year": 2026,
+  "role": "Developer",
+  "timeline": "2026 to now",
+  "stack": ["Django", "Razorpay"],
+  "tags": ["django", "payments", "python"],
+  "key_facts": ["18% GST breakdown", "15-minute room hold", "English and Hindi"],
+  "repo": {
+    "url": null,
+    "public": false
+  },
+  "live": null,
+  "metrics": [
+    {
+      "value": "15 min",
+      "label": "An unpaid booking holds the room",
+      "receipt": {
+        "label": "Booking rules",
+        "path": "private repo",
+        "url": null
+      }
+    },
+    {
+      "value": "18%",
+      "label": "GST in the price breakdown",
+      "receipt": {
+        "label": "Pricing",
+        "path": "private repo",
+        "url": null
+      }
+    },
+    {
+      "value": "20",
+      "label": "Currencies for display",
+      "receipt": {
+        "label": "Pricing",
+        "path": "private repo",
+        "url": null
+      }
+    }
+  ],
+  "architecture": {
+    "explanation": ["A booking is checked, priced and held before the payment starts."],
+    "nodes": [
+      {
+        "id": "guest",
+        "label": "Guest",
+        "icon": "user"
+      },
+      {
+        "id": "search",
+        "label": "Room search",
+        "icon": "search"
+      },
+      {
+        "id": "check",
+        "label": "Booking checks",
+        "icon": "shield-check"
+      },
+      {
+        "id": "pay",
+        "label": "Razorpay checkout",
+        "icon": "credit-card"
+      },
+      {
+        "id": "invoice",
+        "label": "PDF invoice",
+        "icon": "file-text"
+      }
+    ],
+    "edges": [
+      {
+        "from": "guest",
+        "to": "search"
+      },
+      {
+        "from": "search",
+        "to": "check",
+        "label": "dates, guests"
+      },
+      {
+        "from": "check",
+        "to": "pay",
+        "label": "held 15 minutes"
+      },
+      {
+        "from": "pay",
+        "to": "invoice"
+      }
+    ]
+  },
+  "screenshots": []
+}

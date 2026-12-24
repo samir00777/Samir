@@ -1,0 +1,149 @@
+{
+  "slug": "blood-bank",
+  "title": "Blood Bank Management System",
+  "outcome": "Blood stock, donations and requests for admins, donors and patients.",
+  "description": "How Samir Karavadara built a blood bank system in Django with three roles, email code password reset and 75 automated tests.",
+  "published": true,
+  "depth": "full",
+  "types": ["internship"],
+  "status": "complete",
+  "featured": true,
+  "order": 4,
+  "year": 2026,
+  "role": "Python Django developer (intern)",
+  "timeline": "2026",
+  "stack": ["Django", "SQLite", "Bootstrap"],
+  "tags": ["django", "auth", "testing", "python"],
+  "key_facts": ["3 roles", "Email OTP reset", "75 tests"],
+  "repo": {
+    "url": "https://github.com/samir00777/Blood-Bank-System",
+    "public": true
+  },
+  "live": null,
+  "metrics": [
+    {
+      "value": "75",
+      "label": "Automated tests, all passing",
+      "receipt": {
+        "label": "Test suite",
+        "path": "Blood-Bank-System · blood/tests.py",
+        "url": "https://github.com/samir00777/Blood-Bank-System/blob/dcd9942eba401f9c11cbeca06e97c075bd7acc73/blood/tests.py"
+      }
+    },
+    {
+      "value": "3",
+      "label": "Roles: admin, donor, patient",
+      "receipt": {
+        "label": "Role checks",
+        "path": "Blood-Bank-System · blood/views.py",
+        "url": "https://github.com/samir00777/Blood-Bank-System/blob/dcd9942eba401f9c11cbeca06e97c075bd7acc73/blood/views.py#L26-L44"
+      }
+    },
+    {
+      "value": "8",
+      "label": "Blood groups in stock",
+      "receipt": {
+        "label": "Stock model",
+        "path": "Blood-Bank-System · blood/models.py",
+        "url": "https://github.com/samir00777/Blood-Bank-System/blob/dcd9942eba401f9c11cbeca06e97c075bd7acc73/blood/models.py"
+      }
+    },
+    {
+      "value": "10 min",
+      "label": "Until a reset code expires",
+      "receipt": {
+        "label": "Expiry check",
+        "path": "Blood-Bank-System · blood/views.py",
+        "url": "https://github.com/samir00777/Blood-Bank-System/blob/dcd9942eba401f9c11cbeca06e97c075bd7acc73/blood/views.py#L437-L445"
+      }
+    }
+  ],
+  "architecture": {
+    "explanation": [
+      "Each role has its own login, dashboard and access check on the server.",
+      "Requests and donations start as Pending, and the admin moves them to Approved or Rejected."
+    ],
+    "nodes": [
+      {
+        "id": "person",
+        "label": "Donor or patient",
+        "icon": "user"
+      },
+      {
+        "id": "login",
+        "label": "Role check",
+        "icon": "shield-check"
+      },
+      {
+        "id": "form",
+        "label": "Request or donation",
+        "icon": "file-text"
+      },
+      {
+        "id": "pending",
+        "label": "Pending",
+        "icon": "list"
+      },
+      {
+        "id": "admin",
+        "label": "Admin decides",
+        "icon": "star"
+      },
+      {
+        "id": "stock",
+        "label": "Blood stock",
+        "icon": "database"
+      }
+    ],
+    "edges": [
+      {
+        "from": "person",
+        "to": "login"
+      },
+      {
+        "from": "login",
+        "to": "form",
+        "label": "own data only"
+      },
+      {
+        "from": "form",
+        "to": "pending"
+      },
+      {
+        "from": "pending",
+        "to": "admin"
+      },
+      {
+        "from": "admin",
+        "to": "stock",
+        "label": "keeps up to date"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "src": "/work/blood-bank/stock.webp",
+      "alt": "Blood Bank admin page listing the units in stock for all eight blood groups",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/work/blood-bank/requests.webp",
+      "alt": "Blood Bank patient page with past requests marked Pending, Approved or Rejected",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/work/blood-bank/donor.webp",
+      "alt": "Blood Bank donor dashboard with the donor’s details and donation history",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/work/blood-bank/otp.webp",
+      "alt": "Blood Bank page where a patient asks for a password reset code by email",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

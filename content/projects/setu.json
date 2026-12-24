@@ -1,0 +1,26 @@
+{
+  "slug": "setu",
+  "title": "Setu",
+  "outcome": "An offline assistant that turns typed commands into actions on a Windows PC, written in Python.",
+  "description": "Setu by Samir Karavadara: an offline Python assistant that plans and runs commands on a Windows PC with a local language model.",
+  "published": true,
+  "depth": "short",
+  "types": ["personal"],
+  "status": "in_progress",
+  "featured": false,
+  "order": 10,
+  "year": 2026,
+  "role": "Developer",
+  "timeline": "2026",
+  "stack": ["Python", "Ollama", "pytest"],
+  "tags": ["python", "testing"],
+  "key_facts": ["Everything runs on the PC", "Risky steps ask first", "700 test functions"],
+  "repo": {
+    "url": "https://github.com/samir00777/Setu",
+    "public": true
+  },
+  "live": null,
+  "metrics": [],
+  "architecture": null,
+  "screenshots": []
+}

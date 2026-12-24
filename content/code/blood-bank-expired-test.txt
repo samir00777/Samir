@@ -1,0 +1,19 @@
+def test_patient_verify_otp_expired_code(self):
+    # Expired OTP is rejected
+    user = User.objects.create_user(username='otpexpired', email='expired@example.com', password='Password123!')
+    Patient.objects.create(
+        user=user, age=29, bloodgroup='AB-', disease='None',
+        doctorname='Dr. Watson', mobile='9876543210', address='221B Baker St'
+    )
+    session = self.client.session
+    session['patient_otp'] = '123456'
+    session['otp_user_id'] = user.id
+    session['otp_email'] = 'expired@example.com'
+    import time
+    session['otp_timestamp'] = time.time() - 700 # Expired (>600 seconds)
+    session.save()
+
+    response = self.client.post(reverse('patient_verify_otp'), {
+        'otp': '123456'
+    })
+    self.assertRedirects(response, reverse('patient_request_otp'))

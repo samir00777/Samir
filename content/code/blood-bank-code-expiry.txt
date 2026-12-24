@@ -1,0 +1,18 @@
+# Check expiration (10 minutes = 600 seconds)
+otp_timestamp = request.session.get('otp_timestamp', 0)
+if time.time() - otp_timestamp > 600:
+    request.session.pop('patient_otp', None)
+    request.session.pop('otp_user_id', None)
+    request.session.pop('otp_email', None)
+    request.session.pop('otp_timestamp', None)
+    messages.error(request, 'Your OTP has expired. Please request a new verification code.')
+    return redirect('patient_request_otp')
+
+if request.method == 'POST':
+    form = OTPVerificationForm(request.POST)
+    if form.is_valid():
+        entered_otp = form.cleaned_data['otp']
+        if entered_otp == stored_otp:
+            # Task 1: After successful OTP verification, redirect to password reset page
+            request.session['otp_verified_for_reset'] = True
+            request.session['reset_user_id'] = user_id

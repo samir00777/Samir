@@ -1,0 +1,14 @@
+if (UNSAFE_HTTP_METHODS.has(method)) {
+  const csrfToken = getCookie("csrftoken");
+  if (csrfToken) {
+    headers.set("X-CSRFToken", csrfToken);
+  }
+}
+
+const response = await fetch(buildUrl(endpoint), {
+  ...options,
+  method,
+  headers,
+  // Required so Django session & csrftoken cookies are sent cross-origin
+  credentials: "include",
+});

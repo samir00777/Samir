@@ -1,0 +1,14 @@
+# Simplified illustration, not the client's code
+from django.db import transaction
+
+@transaction.atomic
+def merge_guest_cart(guest_cart, user_cart):
+    for item in guest_cart.items.select_related("variant"):
+        existing = user_cart.items.filter(variant=item.variant).first()
+        if existing:
+            existing.quantity += item.quantity
+            existing.save(update_fields=["quantity"])
+        else:
+            item.cart = user_cart
+            item.save(update_fields=["cart"])
+    guest_cart.delete()

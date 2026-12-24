@@ -1,0 +1,29 @@
+## The problem
+
+A complaint in a college can get lost, or land with the wrong person. The person who complained should know that it arrived, and the oldest one should be answered first.
+
+## What I built
+
+- **Login.** With a phone number or an email address. Email logins confirm a 6-digit code.
+- **Routing.** The user chooses who should handle the complaint, such as a head of department.
+- **Storage.** Each complaint is saved in Supabase with the people involved.
+- **Emails.** One to the person who complained, one to the person named and one to the receiver.
+- **Queue.** A module that takes complaints first in, first out.
+
+## Architecture
+
+<ArchitectureDiagram />
+
+## The hard part: Fair order, first in, first out
+
+The database numbers complaints as they arrive. The queue asks for the lowest number, handles that one and moves on to the next.
+
+<Code id="secure-complaint-queue" />
+
+## What I’d do next
+
+This was an early project, and today I would do several things differently.
+
+- Hash passwords with bcrypt, and keep the login code in the session instead of a global variable.
+- Read every key from the environment.
+- Mark a complaint as handled instead of deleting it, so its history stays.

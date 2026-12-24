@@ -1,0 +1,48 @@
+## The problem
+
+A gym chain needs one place for everything. Visitors compare branches and plans. Members book classes and track progress. Trainers coach clients, and staff run the front desk and the business.
+
+Separate tools make all of this slow and error-prone.
+
+## What I built
+
+- **Public site.** Visitors compare branches and plans, book a tour and join.
+- **Member area.** Check-in, class booking, programmes, workout and food logging, and progress.
+- **Trainer tools.** Clients, sessions, messages, weekly check-ins and class rosters.
+- **Staff areas.** Front desk, branch managers and admins each get the pages their work needs.
+- **Server-rendered front end.** HTMX for partial updates, Chart.js for progress, Leaflet for maps, SortableJS for drag-and-drop and html5-qrcode for scanning in the browser.
+
+## Architecture
+
+<ArchitectureDiagram />
+
+## The hard part: Keeping 23 apps correct for 6 roles
+
+A visitor, a member, a trainer, the front desk, a branch manager and an admin all use the same site. A page that is right for one of them can be a data leak for another.
+
+One small class decides who gets in. Each view lists its roles, and anyone else is refused before the view runs.
+
+<Code id="gainzfit-role-mixin" />
+
+Money follows the same idea. A payment can be confirmed more than once, so the service locks the row, checks whether it was already delivered, and only then hands out what was paid for.
+
+<Code id="gainzfit-fulfil-payment" />
+
+## Testing and quality
+
+- 1,091 Django tests pass. Twenty more run the ten main tasks in a real browser, on a phone and on a desktop.
+- Every link was opened as each role on a phone and on a desktop: 987 page visits with no problems, <Receipt label="Upgrade log" path="GYM · docs/UPGRADE_LOG.md" url="https://github.com/samir00777/GYM/blob/f874232a448da85edc277f6fe6aa1f4e7dd29580/docs/UPGRADE_LOG.md?plain=1#L111" />.
+- Ruff and Black report nothing, and no migration is missing.
+
+These numbers were counted again on 24 December 2026.
+
+## What I learned
+
+- A big Django project stays manageable when each app does one job.
+- Opening every page as every role catches permission bugs that unit tests miss.
+
+## What I’d do next
+
+- Run the Razorpay flow with a real account. So far it follows the documentation but has not taken a live payment.
+- Finish Hindi. The menu, home page and footer are translated, the rest is not.
+- Raise mobile Lighthouse performance to 90 or more on every page.

@@ -1,0 +1,134 @@
+{
+  "slug": "balmoral-running",
+  "title": "Balmoral Running",
+  "outcome": "An e-commerce store and seller portal for a Canadian running-apparel brand.",
+  "description": "How Samir Karavadara built an e-commerce store and seller portal in Django: synonym search, guest cart merge and atomic checkout.",
+  "published": true,
+  "depth": "full",
+  "types": ["internship", "client"],
+  "status": "complete",
+  "featured": true,
+  "order": 3,
+  "year": 2026,
+  "role": "Python Django developer (intern) at BrainyBeam",
+  "timeline": "2026",
+  "stack": ["Django 5", "SQLite", "AJAX", "Tailwind CSS"],
+  "tags": ["django", "auth", "testing", "python"],
+  "key_facts": ["46 products", "292 variants", "Synonym search"],
+  "repo": {
+    "url": null,
+    "public": false
+  },
+  "live": null,
+  "metrics": [
+    {
+      "value": "46",
+      "label": "Products",
+      "receipt": {
+        "label": "Catalogue",
+        "path": "private repo",
+        "url": null
+      }
+    },
+    {
+      "value": "292",
+      "label": "Size and colour variants",
+      "receipt": {
+        "label": "Catalogue",
+        "path": "private repo",
+        "url": null
+      }
+    },
+    {
+      "value": "9",
+      "label": "Searchable product fields",
+      "receipt": {
+        "label": "Search API",
+        "path": "private repo",
+        "url": null
+      }
+    },
+    {
+      "value": "31",
+      "label": "Automated tests",
+      "receipt": {
+        "label": "Test suite",
+        "path": "private repo",
+        "url": null
+      }
+    }
+  ],
+  "architecture": {
+    "explanation": [
+      "A customer finds a variant, and the cart follows them from guest to signed-in user.",
+      "Checkout creates the order and its item snapshots in one transaction.",
+      "Sellers use a second path, open only to accounts the admin has approved."
+    ],
+    "nodes": [
+      {
+        "id": "customer",
+        "label": "Customer",
+        "icon": "user"
+      },
+      {
+        "id": "search",
+        "label": "Search API",
+        "icon": "search"
+      },
+      {
+        "id": "variant",
+        "label": "Product variant",
+        "icon": "package"
+      },
+      {
+        "id": "cart",
+        "label": "Cart service",
+        "icon": "shopping-cart"
+      },
+      {
+        "id": "checkout",
+        "label": "Atomic checkout",
+        "icon": "shield-check"
+      },
+      {
+        "id": "order",
+        "label": "Order snapshots",
+        "icon": "database"
+      },
+      {
+        "id": "invoice",
+        "label": "Invoice",
+        "icon": "file-text"
+      }
+    ],
+    "edges": [
+      {
+        "from": "customer",
+        "to": "search",
+        "label": "synonyms, 9 fields"
+      },
+      {
+        "from": "search",
+        "to": "variant"
+      },
+      {
+        "from": "variant",
+        "to": "cart"
+      },
+      {
+        "from": "cart",
+        "to": "checkout",
+        "label": "guest merge"
+      },
+      {
+        "from": "checkout",
+        "to": "order"
+      },
+      {
+        "from": "order",
+        "to": "invoice"
+      }
+    ]
+  },
+  "screenshots": []
+}

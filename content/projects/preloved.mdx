@@ -1,0 +1,37 @@
+## The problem
+
+People selling used cars, electronics and furniture need visibility, and buyers need to trust what they see.
+
+Paid promotion must never be lost or charged twice, and a seller’s phone number shouldn’t be open to everyone.
+
+## What I built
+
+- **Six Django apps.** Ads, authentication, payments, profiles, pages and a custom admin.
+- **Featured-ad plans.** Three plans paid through Razorpay, with HMAC-SHA256 signature checks and webhooks.
+- **Request a Call.** Buyers ask for a call while the seller’s number stays hidden. The seller gets an email over SMTP, tracks each lead and marks it as contacted.
+- **Listings.** Fields that change with the category, search by state and city, and an AJAX wishlist.
+- **Security.** User HTML is cleaned against stored XSS, redirects are checked against open-redirect attacks, and uploaded images are validated with Pillow.
+- **Admin analytics.** A dashboard with moderation tools and CSV exports.
+
+## Architecture
+
+<ArchitectureDiagram />
+
+## The hard part: Applying a payment exactly once
+
+A payment can be reported twice: by the browser after checkout and by Razorpay’s webhook. If both arrive together, a naive update could extend the ad twice or leave it half done.
+
+PreLoved does the update inside `transaction.atomic()` with `select_for_update()`. The first call locks the payment row. The second one waits, sees that the payment is already paid and stops.
+
+<Code id="preloved-mark-paid" />
+
+## What I learned
+
+- Never trust the browser’s word that a payment succeeded.
+- Treat every piece of user HTML as hostile.
+
+## What I’d do next
+
+- Refuse every checkout callback and webhook that arrives without a signature, also in sandbox mode.
+- Tests for the payment and webhook flow.
+- A Docker setup, and a live demo running in Razorpay test mode.

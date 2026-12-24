@@ -1,0 +1,146 @@
+{
+  "slug": "preloved",
+  "title": "PreLoved",
+  "outcome": "A marketplace for pre-owned goods, with paid featured ads.",
+  "description": "How Samir Karavadara built PreLoved, a Django marketplace with Razorpay payments that can’t be applied twice and listings safe from XSS.",
+  "published": true,
+  "depth": "full",
+  "types": ["internship"],
+  "status": "complete",
+  "featured": true,
+  "order": 2,
+  "year": 2026,
+  "role": "Python Django developer (intern)",
+  "timeline": "2026",
+  "stack": ["Django 5", "Razorpay", "SQLite", "Bootstrap"],
+  "tags": ["django", "payments", "auth", "python"],
+  "key_facts": ["Razorpay with HMAC checks", "Row-locked payment updates", "XSS-safe listings"],
+  "repo": {
+    "url": "https://github.com/samir00777/Pre-Loved",
+    "public": true
+  },
+  "live": null,
+  "metrics": [
+    {
+      "value": "6",
+      "label": "Django apps",
+      "receipt": {
+        "label": "INSTALLED_APPS",
+        "path": "Pre-Loved · preloved/settings.py",
+        "url": "https://github.com/samir00777/Pre-Loved/blob/37d7745ed003096246b597ddbb7fa493810a1c26/preloved/settings.py#L49"
+      }
+    },
+    {
+      "value": "₹99 / ₹249 / ₹599",
+      "label": "Featured-ad plans",
+      "receipt": {
+        "label": "Plan prices",
+        "path": "Pre-Loved · payments/views.py",
+        "url": "https://github.com/samir00777/Pre-Loved/blob/37d7745ed003096246b597ddbb7fa493810a1c26/payments/views.py#L69-L74"
+      }
+    },
+    {
+      "value": "3–10",
+      "label": "Photos per ad, up to 10 MB each",
+      "receipt": {
+        "label": "Upload rules",
+        "path": "Pre-Loved · ads/views.py",
+        "url": "https://github.com/samir00777/Pre-Loved/blob/37d7745ed003096246b597ddbb7fa493810a1c26/ads/views.py#L78-L96"
+      }
+    }
+  ],
+  "architecture": {
+    "explanation": [
+      "Razorpay reports a payment on two routes: through the browser and through a webhook.",
+      "Both routes end in the same function, which locks the payment row before it changes anything."
+    ],
+    "nodes": [
+      {
+        "id": "seller",
+        "label": "Seller",
+        "icon": "user"
+      },
+      {
+        "id": "plan",
+        "label": "Choose a plan",
+        "icon": "star"
+      },
+      {
+        "id": "order",
+        "label": "Razorpay order",
+        "icon": "file-text"
+      },
+      {
+        "id": "checkout",
+        "label": "Checkout",
+        "icon": "credit-card"
+      },
+      {
+        "id": "callback",
+        "label": "Callback and webhook",
+        "icon": "webhook"
+      },
+      {
+        "id": "verify",
+        "label": "Verify HMAC-SHA256",
+        "icon": "shield-check"
+      },
+      {
+        "id": "db",
+        "label": "atomic() + row lock",
+        "icon": "database"
+      },
+      {
+        "id": "ad",
+        "label": "Ad featured",
+        "icon": "star"
+      }
+    ],
+    "edges": [
+      {
+        "from": "seller",
+        "to": "plan"
+      },
+      {
+        "from": "plan",
+        "to": "order"
+      },
+      {
+        "from": "order",
+        "to": "checkout"
+      },
+      {
+        "from": "checkout",
+        "to": "callback",
+        "label": "reported twice"
+      },
+      {
+        "from": "callback",
+        "to": "verify"
+      },
+      {
+        "from": "verify",
+        "to": "db",
+        "label": "valid only"
+      },
+      {
+        "from": "db",
+        "to": "ad"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "src": "/work/preloved/home.webp",
+      "alt": "PreLoved home page with search by item, state and category",
+      "width": 1264,
+      "height": 790
+    },
+    {
+      "src": "/work/preloved/browse.webp",
+      "alt": "PreLoved catalogue with a featured ad at the top and the category list beside it",
+      "width": 1264,
+      "height": 790
+    }
+  ]
+}
