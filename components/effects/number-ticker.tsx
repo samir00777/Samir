@@ -17,13 +17,16 @@ export function NumberTicker({ value }: { value: string }) {
     const parts = /^(\d{1,3}(?:,\d{3})*|\d+)(\+?)$/.exec(value);
     if (!element || !parts?.[1]) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (element.getBoundingClientRect().top < window.innerHeight) return;
 
     const target = Number(parts[1].replaceAll(",", ""));
     let frame = 0;
+    let below = false;
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return;
+      if (!entry) return;
+      below ||= entry.boundingClientRect.top >= window.innerHeight;
+      if (!entry.isIntersecting && below) return;
       observer.disconnect();
+      if (!below) return;
       const start = performance.now();
       const step = (now: number) => {
         const progress = Math.min(1, (now - start) / DURATION_MS);

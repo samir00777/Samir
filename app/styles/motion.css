@@ -49,9 +49,18 @@
 }
 
 @keyframes border-beam {
+  from {
+    opacity: 1;
+  }
   to {
     offset-distance: 100%;
+    opacity: 1;
   }
+}
+
+/* The light waits until its card has come into view. */
+[data-reveal="waiting"] .beam-light {
+  animation-play-state: paused !important;
 }
 
 @keyframes draw-line {
@@ -240,7 +249,8 @@
   }
 }
 
-/* First visit of a session: the headline rises, then the rest follows. Under 1.2 seconds. */
+/* First visit of a session: the headline rises, then the rest follows. Under 1.2 seconds.
+   Not on phones: there the headline would count as loaded only after the motion. */
 @keyframes rise {
   from {
     transform: translateY(105%);
@@ -268,7 +278,7 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
   [data-intro] .intro-fade {
     animation: fade var(--dur-medium) var(--intro-delay, 0ms) cubic-bezier(0.16, 1, 0.3, 1) both;
   }
