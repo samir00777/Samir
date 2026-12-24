@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
+import { RevealObserver } from "@/components/effects/reveal-observer";
 import { ThemeProvider } from "@/components/layout/theme-provider";
+import { ToastHost } from "@/components/ui/toast-host";
 import { fontVariables } from "@/lib/fonts";
 
 import "./globals.css";
@@ -24,7 +26,11 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en-IN" className={fontVariables} suppressHydrationWarning>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <ToastHost />
+          <RevealObserver />
+        </ThemeProvider>
       </body>
     </html>
   );
