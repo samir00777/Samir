@@ -24,7 +24,8 @@
     "prepare": "husky",
     "gen:types": "node scripts/python.mjs scripts/export_schemas.py && tsx scripts/gen-types.ts",
     "check:content": "tsx scripts/check-content.ts",
-    "gen:code": "tsx scripts/highlight-code.ts"
+    "gen:code": "tsx scripts/highlight-code.ts",
+    "resume:pdf": "node scripts/resume-pdf.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.27",

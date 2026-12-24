@@ -11,11 +11,13 @@ export function ResumeLink({
   href,
   variant = "secondary",
   size = "lg",
+  label = "Download résumé",
   className,
 }: {
   href: string;
   variant?: "primary" | "secondary";
   size?: "md" | "lg";
+  label?: string;
   className?: string;
 }) {
   return (
@@ -28,7 +30,7 @@ export function ResumeLink({
       onClick={() => track("resume_download")}
     >
       <Download aria-hidden className="size-5" strokeWidth={1.5} />
-      Download résumé
+      {label}
     </ButtonLink>
   );
 }

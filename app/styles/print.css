@@ -1,0 +1,69 @@
+/* Paper: white, black text, no navigation, and addresses written out after their links. */
+@page {
+  size: A4;
+  margin: 10mm 14mm;
+}
+
+@media print {
+  /* Doubled, so it wins over both themes. */
+  :root:root {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --surface-3: #fff;
+    --text: #000;
+    --text-muted: #1f1f1f;
+    --text-subtle: #444;
+    --link: #000;
+    --yellow-text: #000;
+    --line: #ccc;
+    --input-border: #777;
+    --line-strong: #999;
+    --body-size: 9.1pt;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  body {
+    font-size: 9.1pt;
+    line-height: 1.36;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  main:not(:has(.resume)) a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+
+  .resume {
+    line-height: 1.36;
+
+    h1 {
+      font-size: 20pt;
+    }
+
+    h2 {
+      font-size: 11.5pt;
+      line-height: 1.3;
+      break-after: avoid;
+    }
+
+    .type-body-l,
+    .type-small,
+    p,
+    li,
+    dt,
+    dd {
+      font-size: 9.1pt;
+      line-height: 1.36;
+    }
+  }
+}
