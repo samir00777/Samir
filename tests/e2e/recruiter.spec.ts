@@ -2,16 +2,14 @@ import { readFileSync } from "node:fs";
 
 import { expect, test } from "@playwright/test";
 
-import { expectAccessible, expectNoSidewaysScroll } from "./helpers";
+import { allowClipboard, expectAccessible, expectNoSidewaysScroll } from "./helpers";
 
 const headline = /I build Python backends/;
 
 test("the recruiter journey: switch the view, copy the email, take the résumé", async ({
   page,
-  context,
   isMobile,
 }) => {
-  if (!isMobile) await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: headline })).toBeVisible();
   await page.getByRole("button", { name: "Recruiter view" }).click();
@@ -24,10 +22,13 @@ test("the recruiter journey: switch the view, copy the email, take the résumé"
 
   const brief = page.locator("[data-brief]");
   if (!isMobile) {
+    const readable = await allowClipboard(page);
     await brief.getByRole("button", { name: /copy email address/ }).click();
     await expect(page.getByText("Email copied")).toBeVisible();
-    const copied = await page.evaluate(() => navigator.clipboard.readText());
-    expect(copied).toMatch(/^[^@\s]+@[^@\s]+$/);
+    if (readable) {
+      const copied = await page.evaluate(() => navigator.clipboard.readText());
+      expect(copied).toMatch(/^[^@\s]+@[^@\s]+$/);
+    }
   }
 
   const downloading = page.waitForEvent("download");

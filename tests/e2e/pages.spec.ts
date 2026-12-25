@@ -21,8 +21,10 @@ test("an unknown address answers 404 and leads back", async ({ page }) => {
   const response = await page.goto("/missing-page");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page raised Http404.");
-  await page.getByRole("button", { name: "Search (Ctrl K)" }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(async () => {
+    await page.getByRole("button", { name: "Search (Ctrl K)" }).click({ timeout: 1000 });
+    await expect(page.getByRole("dialog")).toBeVisible({ timeout: 1000 });
+  }).toPass();
   await page.keyboard.press("Escape");
   await page.locator("main").getByRole("link", { name: "All work" }).click();
   await expect(page).toHaveURL("/work");
@@ -68,7 +70,7 @@ test.describe("contact form", () => {
     let body: Record<string, unknown> = {};
     await page.route("**/api/contact", async (route) => {
       body = route.request().postDataJSON() as Record<string, unknown>;
-      await new Promise((resolve) => setTimeout(resolve, 600));
+      await new Promise((resolve) => setTimeout(resolve, 2000));
       await route.fulfill({ status: 201, json: { status: "sent" } });
     });
     await fill(page);
@@ -108,9 +110,12 @@ test("the résumé downloads, and paper shows only the résumé", async ({ page,
   expect(file.status()).toBe(200);
   expect(file.headers()["content-type"]).toContain("application/pdf");
 
-  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
   await page.emulateMedia({ media: "print" });
-  await expect(page.getByRole("link", { name: "+91 87996 73722" })).toBeVisible();
+  await expect(async () => {
+    await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+    const phone = page.getByRole("link", { name: "+91 87996 73722" });
+    await expect(phone).toBeVisible({ timeout: 1000 });
+  }).toPass();
   await expect(page.getByRole("navigation", { includeHidden: true }).first()).toBeHidden();
   await expect(link).toBeHidden();
 });

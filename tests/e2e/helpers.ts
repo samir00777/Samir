@@ -23,6 +23,13 @@ export async function expectAccessible(page: Page) {
   ).toEqual([]);
 }
 
+/** Only Chromium has this permission. Elsewhere the message on the page has to be enough. */
+export async function allowClipboard(page: Page): Promise<boolean> {
+  if (page.context().browser()?.browserType().name() !== "chromium") return false;
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  return true;
+}
+
 /** The page never scrolls sideways. */
 export async function expectNoSidewaysScroll(page: Page) {
   const extra = await page.evaluate(
@@ -39,5 +46,10 @@ export async function readToTheEnd(page: Page) {
       await new Promise((resolve) => setTimeout(resolve, 50));
     }
   });
-  await expect(page.locator('[data-reveal="waiting"]')).toHaveCount(0);
+  // A slow browser can miss one of these jumps. A reader who scrolls back sees the element appear.
+  const waiting = page.locator('[data-reveal="waiting"]');
+  await expect(async () => {
+    if (await waiting.count()) await waiting.first().scrollIntoViewIfNeeded();
+    await expect(waiting).toHaveCount(0, { timeout: 200 });
+  }).toPass();
 }

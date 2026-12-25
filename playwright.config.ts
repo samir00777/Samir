@@ -3,7 +3,26 @@ import { defineConfig, devices } from "@playwright/test";
 const port = 3100;
 const external = process.env.BASE_URL;
 
-/** `pnpm build && pnpm test:e2e`, or set BASE_URL to test a running site. */
+/**
+ * The other browsers repeat every journey. The accessibility rules read the same HTML in each of
+ * them, so Chromium checks those alone.
+ */
+const otherBrowsers = [
+  {
+    name: "firefox",
+    use: { ...devices["Desktop Firefox"], viewport: { width: 1440, height: 900 } },
+  },
+  {
+    name: "webkit",
+    use: { ...devices["Desktop Safari"], viewport: { width: 1440, height: 900 } },
+  },
+  { name: "iphone", use: devices["iPhone 14"] },
+].map((project) => ({ ...project, grepInvert: /(is|are) accessible/ }));
+
+/**
+ * `pnpm build && pnpm test:e2e`, or set BASE_URL to test a running site.
+ * ALL_BROWSERS=1 adds Firefox, WebKit and an iPhone.
+ */
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
@@ -21,6 +40,7 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
     },
     { name: "phone", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
+    ...(process.env.ALL_BROWSERS ? otherBrowsers : []),
   ],
   webServer: external
     ? undefined

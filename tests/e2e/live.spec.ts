@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
-import { expectAccessible, expectNoSidewaysScroll } from "./helpers";
+import { allowClipboard, expectAccessible, expectNoSidewaysScroll } from "./helpers";
 
 const profile = { name: "Samir Karavadara", open_to: ["Internships"], projects: 9 };
 
@@ -10,10 +10,8 @@ async function answerProfile(page: Page) {
 
 test("the engineer journey: call the API, copy the command, find the docs and source", async ({
   page,
-  context,
   isMobile,
 }) => {
-  if (!isMobile) await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await answerProfile(page);
   await page.goto("/#api");
   const section = page.getByRole("region", { name: "Even this portfolio runs on Python." });
@@ -25,9 +23,13 @@ test("the engineer journey: call the API, copy the command, find the docs and so
   await expectNoSidewaysScroll(page);
 
   if (!isMobile) {
+    const readable = await allowClipboard(page);
     await section.getByRole("button", { name: "Copy as curl" }).click();
-    const copied = await page.evaluate(() => navigator.clipboard.readText());
-    expect(copied).toMatch(/^curl "https?:\/\/[^"]+\/api\/profile"$/);
+    await expect(page.getByText("Command copied")).toBeVisible();
+    if (readable) {
+      const copied = await page.evaluate(() => navigator.clipboard.readText());
+      expect(copied).toMatch(/^curl "https?:\/\/[^"]+\/api\/profile"$/);
+    }
   }
   await expect(section.getByRole("link", { name: "Open the API docs" })).toHaveAttribute(
     "href",
