@@ -126,3 +126,40 @@ test("an injected script does not run", async ({ page }) => {
   });
   expect(ran).toBe(false);
 });
+
+test("every link and jump inside the site leads somewhere, and no page is unfinished", async ({
+  page,
+}) => {
+  const waiting = await sitemapPaths(page);
+  const ids = new Map<string, Set<string>>();
+  const jumps: { from: string; path: string; id: string }[] = [];
+  const broken: string[] = [];
+  const seen = new Set(waiting);
+  for (let path = waiting.shift(); path !== undefined; path = waiting.shift()) {
+    const response = await page.request.get(path);
+    if (!response.ok()) broken.push(`${path} answers ${response.status()}`);
+    if (!response.headers()["content-type"]?.includes("text/html")) continue;
+    const html = (await response.text()).replace(/<script[\s\S]*?<\/script>/g, "");
+    ids.set(path, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id ?? "")));
+
+    const words = html.replace(/<pre[\s\S]*?<\/pre>/g, "").replace(/<[^>]+>/g, " ");
+    const unfinished = /\bTODO\b|lorem|\bundefined\b|\bNaN\b|\{\{|\[object/i.exec(words);
+    if (unfinished) broken.push(`${path} contains "${unfinished[0]}"`);
+
+    for (const [, href = ""] of html.matchAll(/<a\s[^>]*?href="([/#][^"]*)"/g)) {
+      const url = new URL(href.replaceAll("&amp;", "&"), `http://site${path}`);
+      // The API is a separate service with its own tests.
+      if (url.pathname.startsWith("/api")) continue;
+      const target = url.pathname + url.search;
+      if (url.hash) jumps.push({ from: path, path: target, id: url.hash.slice(1) });
+      if (seen.has(target)) continue;
+      seen.add(target);
+      waiting.push(target);
+    }
+  }
+  for (const { from, path, id } of jumps) {
+    if (!ids.get(path)?.has(decodeURIComponent(id))) broken.push(`${from} jumps to ${path}#${id}`);
+  }
+  expect(broken).toEqual([]);
+  expect(seen.size).toBeGreaterThan(16);
+});
