@@ -37,7 +37,10 @@ export function MobileMenu({
         className="-mr-3"
         aria-haspopup="dialog"
         aria-expanded={open}
-        onClick={() => setOpen(true)}
+        onClick={(event) => {
+          event.currentTarget.focus();
+          setOpen(true);
+        }}
       >
         <Menu aria-hidden className="size-6" strokeWidth={1.5} />
       </IconButton>

@@ -14,7 +14,10 @@ export function PaletteButton() {
   return (
     <button
       type="button"
-      onClick={openPalette}
+      onClick={(event) => {
+        event.currentTarget.focus();
+        openPalette();
+      }}
       aria-keyshortcuts="Control+K Meta+K /"
       className="inline-flex h-10 items-center gap-2 rounded-sm border border-line-strong px-3 type-mono text-muted transition-colors duration-(--dur-micro) hover:border-input hover:text-ink"
     >

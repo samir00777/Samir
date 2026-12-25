@@ -15,7 +15,14 @@ export function DialogDemo() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Open dialog</Button>
+      <Button
+        onClick={(event) => {
+          event.currentTarget.focus();
+          setOpen(true);
+        }}
+      >
+        Open dialog
+      </Button>
       <Dialog open={open} onClose={() => setOpen(false)} label="Example dialog">
         <div className="flex flex-col items-start gap-4 p-6">
           <h2 className="type-heading">Example dialog</h2>

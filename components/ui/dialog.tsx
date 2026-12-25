@@ -6,7 +6,8 @@ import { cn } from "@/lib/cn";
 
 /**
  * A modal on the native dialog element. The browser traps focus, closes it on Esc and returns
- * focus to where it was. An element with `data-autofocus` gets the focus first.
+ * focus to where it was. An element with `data-autofocus` gets the focus first. Safari does not
+ * focus a button that is clicked, so the button that opens a dialog has to focus itself.
  */
 export function Dialog({
   open,

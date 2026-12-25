@@ -13,7 +13,13 @@ export function AskSheet({ copy, title }: { copy: AskCopy; title: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button size="lg" onClick={() => setOpen(true)}>
+      <Button
+        size="lg"
+        onClick={(event) => {
+          event.currentTarget.focus();
+          setOpen(true);
+        }}
+      >
         Ask a question
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)} label={title} placement="sheet">
