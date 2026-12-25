@@ -38,9 +38,9 @@ export function RecruiterBrief() {
   return (
     <div
       data-brief=""
-      className="container-site grid gap-x-16 gap-y-10 pt-8 pb-10 lg:min-h-[calc(100svh-4rem-1px)] lg:grid-cols-[5fr_7fr] lg:content-center lg:py-6"
+      className="container-site grid gap-x-16 gap-y-8 pt-6 pb-6 lg:min-h-[calc(100svh-4rem-1px)] lg:grid-cols-[5fr_7fr] lg:content-center lg:py-6"
     >
-      <div className="flex flex-col items-start gap-5 lg:gap-6">
+      <div className="flex flex-col items-start gap-4 lg:gap-6">
         <div>
           <h1 id={BRIEF_TITLE} tabIndex={-1} className="type-display-l outline-none">
             {profile.name}

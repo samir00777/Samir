@@ -309,7 +309,9 @@ html[data-view="recruiter"] [data-full-view] {
 html[data-view="recruiter"] body:has([data-brief]) > footer {
   display: none;
 }
-[data-view-change]::view-transition-old(root),
-[data-view-change]::view-transition-new(root) {
-  animation-duration: 240ms;
+/* A plain fade. The View Transitions API crashed WebKit on the long home page in our tests. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-view-change] :is([data-brief], [data-full-view]) {
+    animation: fade 240ms ease-out;
+  }
 }
