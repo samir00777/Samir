@@ -4,8 +4,9 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
- * Fades in every `[data-reveal]` element once, when 15% of it is visible. Only elements that are
- * still below the fold are hidden first, so nothing flashes and nothing depends on JavaScript.
+ * Fades in every `[data-reveal]` element once, when its first 80 pixels are visible. A share of its
+ * height would never be reached by a tall element on a short screen. Only elements that are still
+ * below the fold are hidden first, so nothing flashes and nothing depends on JavaScript.
  * The observer reports every position once at the start. Asking each element instead would make
  * the browser lay out the page again and again.
  */
@@ -24,7 +25,7 @@ export function RevealObserver() {
           if (element.dataset.reveal !== "waiting") observer.unobserve(element);
         }
       },
-      { threshold: 0.15 },
+      { rootMargin: "0px 0px -80px 0px" },
     );
     // "waiting" is included because this effect can run again before an element was shown.
     const pending = '[data-reveal=""], [data-reveal="waiting"]';
