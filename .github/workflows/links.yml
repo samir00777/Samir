@@ -1,0 +1,41 @@
+name: Links
+
+# Other people's pages come and go, so this runs once a week and never blocks a push.
+on:
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Every link on the site
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm start --port 3100 &
+      - name: Save every page of the sitemap
+        run: |
+          mkdir pages
+          curl --fail --silent --retry 20 --retry-delay 1 --retry-all-errors http://localhost:3100/sitemap.xml \
+            | grep -o '<loc>[^<]*' | cut -c6- | nl -w1 -s' ' \
+            | while read -r number url; do curl --fail --silent "$url" --output "pages/$number.html"; done
+          ls pages
+      # LinkedIn answers every robot with an error. The API does not run here.
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 3 --base-url http://localhost:3100
+            --exclude linkedin.com --exclude 'localhost:3100/api' pages/*.html
+          fail: true
