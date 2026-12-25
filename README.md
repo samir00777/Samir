@@ -79,9 +79,9 @@ pnpm build; pnpm test:e2e        # $env:ALL_BROWSERS = 1 adds Firefox, WebKit an
 ruff check .; mypy --strict api/_core; pytest --cov=api/_core
 ```
 
-GitHub Actions also compares every page with a reviewed picture (`tests/visual`). After a change of the design, push a branch called `update-pictures`: a workflow adds the new pictures to it, ready to look at and merge.
-
 GitHub Actions runs all of it for every push, builds the API container, and looks for known vulnerabilities and leaked secrets. The API tests must cover at least 90 percent of the code.
+
+It also compares every page with a reviewed picture (`tests/visual`). After a change of the design, push a branch called `update-pictures`: a workflow adds the new pictures to it, ready to look at and merge.
 
 ## The API
 
