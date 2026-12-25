@@ -1,0 +1,15 @@
+/* The grain and the project photos never change by accident, but they make the pictures ten times
+   larger. */
+body::before {
+  display: none !important;
+}
+
+main img {
+  visibility: hidden !important;
+}
+
+/* Nothing scrolls here, so blocks that fade in on the way down are shown at once. */
+[data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}

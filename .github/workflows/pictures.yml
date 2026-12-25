@@ -1,0 +1,39 @@
+name: Update pictures
+
+# Makes the reference pictures of every page again. Push a branch called update-pictures, look at
+# the pictures in the commit this adds, and merge it.
+on:
+  push:
+    branches: [update-pictures]
+
+permissions:
+  contents: write
+
+jobs:
+  pictures:
+    name: Take a picture of every page
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: rm -rf tests/visual/pictures
+      - run: pnpm test:visual --update-snapshots
+      - run: sudo apt-get install --yes pngquant
+      - run: pngquant --force --ext .png --nofs --skip-if-larger tests/visual/pictures/*.png || [ $? -eq 98 ]
+      - name: Check that the smaller pictures still match
+        run: pnpm test:visual
+      - name: Add them to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/visual/pictures
+          git commit --message "test(visual): update the reference pictures" || exit 0
+          git push

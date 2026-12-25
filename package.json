@@ -20,6 +20,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:visual": "playwright test --config playwright.visual.config.ts",
     "postinstall": "node scripts/fetch-fonts.mjs",
     "prepare": "husky",
     "gen:types": "node scripts/python.mjs scripts/export_schemas.py && tsx scripts/gen-types.ts",
