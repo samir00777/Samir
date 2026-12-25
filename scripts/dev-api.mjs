@@ -3,6 +3,11 @@ import { spawn } from "node:child_process";
 import net from "node:net";
 import path from "node:path";
 
+try {
+  process.loadEnvFile();
+} catch {
+  // Without a .env file every setting has a default.
+}
 const port = process.env.API_PORT ?? "8000";
 
 // Windows lets two servers listen on one port, and then the older one answers. Check first.
