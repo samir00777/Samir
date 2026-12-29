@@ -67,7 +67,7 @@ Texts live in `content/`. The website and the API read the same files. Run `pnpm
 | Publish a note           | In `content/notes/`, set `"draft": false` and a `published_on` date. The Notes page appears with the first one.                                                                               |
 | Update "Now"             | Edit `content/now.json`.                                                                                                                                                                      |
 | Change the availability  | Edit `availability` in `content/profile.json`.                                                                                                                                                |
-| Change the résumé        | Edit the same content, then run the site and `pnpm resume:pdf`.                                                                                                                               |
+| Change the résumé PDF    | Replace `public/Samir_Karavadara_Python_Developer_Resume.pdf` and keep its name. The Résumé page itself comes from `content/`.                                                                |
 | Change a code excerpt    | Edit `content/code/<id>.txt`, then run `pnpm gen:code`.                                                                                                                                       |
 | Change the shape of data | Edit the models in `api/_core/models/content.py`, then run `pnpm gen:types`.                                                                                                                  |
 
