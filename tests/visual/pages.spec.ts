@@ -32,7 +32,7 @@ for (const address of [...pages, ...caseStudies, "/missing-page"]) {
         await expect(page).toHaveScreenshot(`${name}-${width}-${colorScheme}.png`, {
           fullPage: true,
           // The clock and the live GitHub data differ every time.
-          mask: [page.locator("footer time"), page.locator("#live")],
+          mask: [page.locator("time:not([datetime])"), page.locator("#live")],
         });
       });
     }
