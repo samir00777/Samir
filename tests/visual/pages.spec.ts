@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { expect, test } from "@playwright/test";
 
-import { expectAllSections } from "../e2e/helpers";
+import { expectAllSections, pickTheme } from "../e2e/helpers";
 
 const projects = path.join(import.meta.dirname, "../../content/projects");
 const caseStudies = readdirSync(projects)
@@ -25,7 +25,7 @@ for (const address of [...pages, ...caseStudies, "/missing-page"]) {
       const name = address.replace(/\W+/g, "-").replace(/^-|-$/g, "") || "home";
       test(`${name} at ${width} in ${colorScheme}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
-        await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+        await pickTheme(page, colorScheme);
         await page.goto(address);
         await expectAllSections(page);
         await page.evaluate(() => document.fonts.ready.then(() => undefined));

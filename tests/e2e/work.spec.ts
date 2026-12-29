@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { expectAccessible, expectNoSidewaysScroll, readToTheEnd } from "./helpers";
+import { expectAccessible, expectNoSidewaysScroll, readToTheEnd, pickTheme } from "./helpers";
 
 const FULL = [
   "gainzfit",
@@ -52,7 +52,7 @@ test("an odd number of cards still fills the grid", async ({ page }) => {
 
 for (const colorScheme of ["dark", "light"] as const) {
   test(`the list and a full case study are accessible in ${colorScheme}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await pickTheme(page, colorScheme);
     for (const path of ["/work", "/work/gainzfit"]) {
       await page.goto(path);
       await readToTheEnd(page);

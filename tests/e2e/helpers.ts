@@ -3,6 +3,12 @@ import { expect, type Page } from "@playwright/test";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 
+/** Opens the pages in this theme, as if the reader had picked it, and without motion. */
+export async function pickTheme(page: Page, theme: "dark" | "light") {
+  await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+  await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
+}
+
 /** Waits until no section is skipped any more. A skipped section is invisible to every check. */
 export async function expectAllSections(page: Page) {
   const skipped = () =>

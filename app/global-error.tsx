@@ -8,8 +8,8 @@ export default function GlobalError({ reset }: { reset: () => void }) {
         style={{
           margin: 0,
           padding: "20vh 24px",
-          background: "#07090f",
-          color: "#eef1f8",
+          background: "#f7f6f2",
+          color: "#0e1116",
           fontFamily: "system-ui, sans-serif",
         }}
       >

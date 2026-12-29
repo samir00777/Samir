@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { expect, test } from "@playwright/test";
 
-import { allowClipboard, expectAccessible, expectNoSidewaysScroll } from "./helpers";
+import { allowClipboard, expectAccessible, expectNoSidewaysScroll, pickTheme } from "./helpers";
 
 const headline = /I build Python backends/;
 
@@ -54,7 +54,7 @@ test("the brief fits one screen, or two on a phone", async ({ page, isMobile }) 
 
 for (const colorScheme of ["dark", "light"] as const) {
   test(`the brief is accessible in ${colorScheme}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await pickTheme(page, colorScheme);
     await page.goto("/?view=recruiter");
     await expectNoSidewaysScroll(page);
     await expectAccessible(page);

@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
-import { allowClipboard, expectAccessible, expectNoSidewaysScroll } from "./helpers";
+import { allowClipboard, expectAccessible, expectNoSidewaysScroll, pickTheme } from "./helpers";
 
 const profile = { name: "Samir Karavadara", open_to: ["Internships"], projects: 9 };
 
@@ -76,7 +76,7 @@ for (const colorScheme of ["dark", "light"] as const) {
           `event: sources\ndata: ${JSON.stringify({ sources: [source] })}\n\n`,
       }),
     );
-    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await pickTheme(page, colorScheme);
     await page.goto("/styleguide#assistant");
     if (isMobile) await page.getByRole("button", { name: "Ask a question" }).click();
     const panel = isMobile ? page.getByRole("dialog") : page.locator("#assistant");

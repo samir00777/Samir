@@ -14,14 +14,15 @@ test("the skip link is first and leads to the main content", async ({ page, brow
   await expect(page.locator("main")).toBeFocused();
 });
 
-test("the theme survives a reload and is set before the first paint", async ({ page }) => {
+test("the site starts light, and the chosen theme survives a reload", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/styleguide");
-  await page.getByRole("button", { name: /Switch between dark and light/ }).click();
   await expect(page.locator("html")).toHaveClass(/light/);
+  await page.getByRole("button", { name: /Switch between dark and light/ }).click();
+  await expect(page.locator("html")).toHaveClass(/dark/);
   await page.reload({ waitUntil: "commit" });
   await page.waitForFunction(() => document.body !== null);
-  await expect(page.locator("html")).toHaveClass(/light/);
+  await expect(page.locator("html")).toHaveClass(/dark/);
 });
 
 test("the palette finds projects by technology and closes with Escape", async ({ page }) => {

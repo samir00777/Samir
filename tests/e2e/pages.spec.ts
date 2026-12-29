@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-import { expectAccessible, expectNoSidewaysScroll, readToTheEnd } from "./helpers";
+import { expectAccessible, expectNoSidewaysScroll, readToTheEnd, pickTheme } from "./helpers";
 
 const PAGES = ["/about", "/resume", "/now", "/uses", "/contact", "/missing-page"];
 
 for (const colorScheme of ["dark", "light"] as const) {
   for (const path of PAGES) {
     test(`${path} is accessible in ${colorScheme}`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await pickTheme(page, colorScheme);
       await page.goto(path);
       await readToTheEnd(page);
       await expect(page.locator("h1")).toHaveCount(1);

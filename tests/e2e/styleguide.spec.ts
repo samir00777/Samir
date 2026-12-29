@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-import { expectAccessible, expectNoSidewaysScroll, readToTheEnd } from "./helpers";
+import { expectAccessible, expectNoSidewaysScroll, readToTheEnd, pickTheme } from "./helpers";
 
 for (const colorScheme of ["dark", "light"] as const) {
   test(`every component is accessible in ${colorScheme}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await pickTheme(page, colorScheme);
     await page.goto("/styleguide");
     await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme));
     await readToTheEnd(page);

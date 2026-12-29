@@ -5,6 +5,7 @@ import {
   expectAccessible,
   expectNoSidewaysScroll,
   readToTheEnd,
+  pickTheme,
 } from "./helpers";
 
 test("a recruiter sees role, availability, résumé and email at once", async ({
@@ -30,7 +31,7 @@ test("a recruiter sees role, availability, résumé and email at once", async ({
 
 for (const colorScheme of ["dark", "light"] as const) {
   test(`the whole home page is accessible in ${colorScheme}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await pickTheme(page, colorScheme);
     await page.goto("/");
     await readToTheEnd(page);
     await expectNoSidewaysScroll(page);

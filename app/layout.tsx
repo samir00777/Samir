@@ -22,17 +22,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07090f" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f6f2" },
-  ],
+  themeColor: "#f7f6f2",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   // Reading the nonce also means that every page is rendered for its own request.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
-    <html lang="en-IN" className={fontVariables} suppressHydrationWarning>
+    <html lang="en-IN" className={`${fontVariables} light`} suppressHydrationWarning>
       <body>
         <script
           nonce={nonce}
