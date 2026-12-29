@@ -7,7 +7,8 @@ import { VIEW_KEY } from "./early-script";
 
 const CHANGE = "site:view";
 
-const isOn = () => document.documentElement.dataset.view === "recruiter";
+/** Read from the page itself, so it is right even before React has started. */
+export const isOn = () => document.documentElement.dataset.view === "recruiter";
 
 let announcement = "";
 let focusWanted = false;
