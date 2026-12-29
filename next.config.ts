@@ -1,5 +1,6 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
+import { readdirSync } from "node:fs";
 
 /**
  * On Vercel, /api/* is served by the Python function on the same domain.
@@ -10,6 +11,9 @@ const apiProxyUrl =
   (process.env.NODE_ENV === "development"
     ? `http://127.0.0.1:${process.env.API_PORT ?? "8000"}`
     : undefined);
+
+/** Any picture in public/ whose name starts with "samir" is the photo on the About page. */
+const portrait = readdirSync("public").find((file) => /^samir.*\.(jpe?g|png|webp)$/i.test(file));
 
 /** For every answer. The content policy needs a nonce, so proxy.ts adds that one. */
 const securityHeaders = [
@@ -25,6 +29,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
   agentRules: false,
+  env: { PORTRAIT: portrait ? `/${encodeURIComponent(portrait)}` : "" },
   // Content is read from disk at run time, so it has to travel with the server functions.
   outputFileTracingIncludes: { "/**": ["./content/**/*"] },
   images: {

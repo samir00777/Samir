@@ -58,17 +58,18 @@ Website: <http://localhost:3000>. API docs: <http://localhost:3000/api/docs>. If
 
 Texts live in `content/`. The website and the API read the same files. Run `pnpm check:content` after a change: it names the file and what is wrong with it.
 
-| To do this               | Change this                                                                                                                   |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| Add a project            | Copy a `.json` and `.mdx` pair in `content/projects/`. The file name is the `slug`. Set `"published": true` when it is ready. |
-| Add a screenshot         | Put it in `public/work/<slug>/` and list it under `screenshots`, with a text that says what the picture shows.                |
-| Change a number          | Edit `metrics` in the project, or `content/home.json`. Every number needs a `receipt`: a link to its proof.                   |
-| Publish a note           | In `content/notes/`, set `"draft": false` and a `published_on` date. The Notes page appears with the first one.               |
-| Update "Now"             | Edit `content/now.json`.                                                                                                      |
-| Change the availability  | Edit `availability` in `content/profile.json`.                                                                                |
-| Change the résumé        | Edit the same content, then run the site and `pnpm resume:pdf`.                                                               |
-| Change a code excerpt    | Edit `content/code/<id>.txt`, then run `pnpm gen:code`.                                                                       |
-| Change the shape of data | Edit the models in `api/_core/models/content.py`, then run `pnpm gen:types`.                                                  |
+| To do this               | Change this                                                                                                                                                                                   |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add a project            | Copy a `.json` and `.mdx` pair in `content/projects/`. The file name is the `slug`. Set `"published": true` when it is ready.                                                                 |
+| Add or change your photo | Save it as `public/samir.jpg` (or `.png`, `.webp`) and start the site again. It appears on the About page, cut to a square. Remove the location from a phone photo first: the file is public. |
+| Add a screenshot         | Put it in `public/work/<slug>/` and list it under `screenshots`, with a text that says what the picture shows.                                                                                |
+| Change a number          | Edit `metrics` in the project, or `content/home.json`. Every number needs a `receipt`: a link to its proof.                                                                                   |
+| Publish a note           | In `content/notes/`, set `"draft": false` and a `published_on` date. The Notes page appears with the first one.                                                                               |
+| Update "Now"             | Edit `content/now.json`.                                                                                                                                                                      |
+| Change the availability  | Edit `availability` in `content/profile.json`.                                                                                                                                                |
+| Change the résumé        | Edit the same content, then run the site and `pnpm resume:pdf`.                                                                                                                               |
+| Change a code excerpt    | Edit `content/code/<id>.txt`, then run `pnpm gen:code`.                                                                                                                                       |
+| Change the shape of data | Edit the models in `api/_core/models/content.py`, then run `pnpm gen:types`.                                                                                                                  |
 
 ## Check it
 

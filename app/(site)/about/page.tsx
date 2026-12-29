@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/layout/json-ld";
 import { Certifications } from "@/components/sections/experience";
+import { Portrait } from "@/components/sections/portrait";
 import { PageHeader } from "@/components/ui/page-header";
 import { TextLink } from "@/components/ui/text-link";
 import { Timeline, TimelineItem } from "@/components/ui/timeline";
@@ -15,7 +16,10 @@ export default function AboutPage() {
   return (
     <div className="container-site pb-20 lg:pb-28">
       <JsonLd data={profilePageData()} />
-      <PageHeader title={title} lead={lead} />
+      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between lg:gap-16">
+        <PageHeader title={title} lead={lead} />
+        <Portrait className="mb-10 lg:mb-14" />
+      </div>
       <div className="grid-site gap-y-16">
         <div className="col-span-12 flex flex-col gap-5 lg:col-span-7">
           {story.map((paragraph) => (

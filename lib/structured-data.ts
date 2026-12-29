@@ -1,6 +1,7 @@
 import type { Project } from "@/types/content";
 
 import { getContent } from "./content";
+import { PORTRAIT } from "./portrait";
 import { siteUrl } from "./site-url";
 
 /** A Django or Flask project is written in Python, also when its stack does not say so. */
@@ -29,6 +30,7 @@ function person(): Thing {
     jobTitle: profile.role,
     description: profile.pitch,
     url: siteUrl(),
+    ...(PORTRAIT && { image: siteUrl() + PORTRAIT }),
     address: {
       "@type": "PostalAddress",
       addressLocality: profile.city,
