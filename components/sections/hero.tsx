@@ -4,18 +4,16 @@ import { GridPattern } from "@/components/effects/grid-pattern";
 import { Magnet } from "@/components/effects/magnet";
 import { AvailabilityChip } from "@/components/ui/availability";
 import { ButtonLink } from "@/components/ui/button";
-import { CodeWindow } from "@/components/ui/code-window";
 import { CopyEmail } from "@/components/ui/email";
 import { ResumeLink } from "@/components/ui/resume-link";
-import { ShowMoreCode } from "@/components/ui/show-more";
-import { getContent, getExcerpt } from "@/lib/content";
+import { getContent } from "@/lib/content";
 import { splitEmail } from "@/lib/email";
 
 export const HERO_TITLE = "hero-title";
 
 const delay = (ms: number) => ({ "--intro-delay": `${ms}ms` }) as CSSProperties;
 
-/** Who Samir is, what he wants, that he is available, and real code. */
+/** Who Samir is, what he wants, and that he is available. On wide screens the right half stays empty for now. */
 export function Hero() {
   const { hero } = getContent("home");
   const profile = getContent("profile");
@@ -75,11 +73,6 @@ export function Hero() {
             <div className="intro-fade -mt-3 -ml-5" style={delay(680)}>
               <CopyEmail email={splitEmail(profile.email)} />
             </div>
-          </div>
-          <div className="intro-slide col-span-12 min-w-0 lg:col-span-6" style={delay(760)}>
-            <ShowMoreCode>
-              <CodeWindow excerpts={hero.excerpts.map(getExcerpt)} rotate />
-            </ShowMoreCode>
           </div>
         </div>
       </div>

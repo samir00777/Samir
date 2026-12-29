@@ -59,7 +59,7 @@ test("the opening motion plays once per session and ends quickly", async ({ page
   await expect(page.locator("html")).not.toHaveAttribute("data-intro");
 });
 
-test("nothing moves the page while it loads and the code tabs rotate", async ({ page }) => {
+test("nothing moves the page while it loads", async ({ page }) => {
   await page.goto("/");
   await page.waitForTimeout(8500);
   const shift = await page.evaluate(
