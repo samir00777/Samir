@@ -106,6 +106,11 @@ export interface Home {
   rules: Rule[];
   request_flow: Architecture;
   toolbox: SectionIntro;
+  react: SectionIntro;
+  /**
+   * @minItems 1
+   */
+  react_demos: ReactDemo[];
   experience: SectionIntro;
   github: SectionIntro;
   api: SectionIntro;
@@ -240,6 +245,22 @@ export interface ArchitectureEdge {
   from: string;
   to: string;
   label?: string | null;
+}
+/**
+ * A React component from one of the projects that visitors can use on the home page.
+ *
+ * This interface was referenced by `ContentFiles`'s JSON-Schema
+ * via the `definition` "ReactDemo".
+ */
+export interface ReactDemo {
+  id: "postcode" | "consent" | "booking";
+  name: string;
+  what: string;
+  /**
+   * @minItems 1
+   */
+  uses: string[];
+  receipt: Receipt;
 }
 /**
  * A write-up. The text itself is content/notes/<slug>.mdx.

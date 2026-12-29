@@ -29,7 +29,7 @@ export function Certifications() {
 
 export function Experience() {
   return (
-    <Section id="experience" intro={getContent("home").experience} index={4}>
+    <Section id="experience" intro={getContent("home").experience} index={5}>
       <Timeline>
         {getContent("experience").map((job) => (
           <TimelineItem key={job.company} when={job.period}>

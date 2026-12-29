@@ -206,6 +206,58 @@
     "eyebrow": "Toolbox",
     "title": "What I build with"
   },
+  "react": {
+    "eyebrow": "React",
+    "title": "I build the React side too",
+    "intro": "PassDrive’s website is React and TypeScript. Three of its components run here, in this site’s design."
+  },
+  "react_demos": [
+    {
+      "id": "postcode",
+      "name": "Postcode checker",
+      "what": "Checks a UK postcode and finds its region in the coverage list.",
+      "uses": [
+        "useState for the text and the last check",
+        "The error and the result both follow from that check",
+        "Screen readers hear the result"
+      ],
+      "receipt": {
+        "label": "PassDrive",
+        "path": "src/components/shared/PostcodeChecker.tsx",
+        "url": "https://github.com/samir00777/PassDrive-UK-Driving-School-Management-System/blob/14bda6f1d08c4c3ad373248a2acdc345cdfd6aff/web/public-website/src/components/shared/PostcodeChecker.tsx#L13-L35"
+      }
+    },
+    {
+      "id": "consent",
+      "name": "Cookie settings",
+      "what": "Accept, reject or choose. Optional cookies stay off until someone agrees.",
+      "uses": [
+        "useState for the choice and the open settings",
+        "A controlled checkbox",
+        "Buttons and text that follow the state"
+      ],
+      "receipt": {
+        "label": "PassDrive",
+        "path": "src/components/shared/CookieConsentBanner.tsx",
+        "url": "https://github.com/samir00777/PassDrive-UK-Driving-School-Management-System/blob/14bda6f1d08c4c3ad373248a2acdc345cdfd6aff/web/public-website/src/components/shared/CookieConsentBanner.tsx#L42-L82"
+      }
+    },
+    {
+      "id": "booking",
+      "name": "Booking form",
+      "what": "Checks every field before anything is sent and says how to fix it.",
+      "uses": [
+        "react-hook-form for the fields",
+        "One zod schema for the rules and the TypeScript type",
+        "Loaded only when you open this tab"
+      ],
+      "receipt": {
+        "label": "PassDrive",
+        "path": "src/components/forms/BookingForm.tsx",
+        "url": "https://github.com/samir00777/PassDrive-UK-Driving-School-Management-System/blob/14bda6f1d08c4c3ad373248a2acdc345cdfd6aff/web/public-website/src/components/forms/BookingForm.tsx#L16-L39"
+      }
+    }
+  ],
   "experience": {
     "eyebrow": "Experience",
     "title": "Where I’ve worked and studied"

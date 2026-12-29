@@ -17,7 +17,7 @@ async function Live({ profile }: { profile: string }) {
 /** Streams in after the rest of the page, so a slow GitHub never holds the page back. */
 export function LiveGitHub() {
   return (
-    <Section id="live" intro={getContent("home").github} index={5}>
+    <Section id="live" intro={getContent("home").github} index={6}>
       <Suspense
         fallback={
           <Card className="grid min-h-96 place-items-center p-6">

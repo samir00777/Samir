@@ -194,6 +194,52 @@
       "title": "Metric",
       "type": "object"
     },
+    "ReactDemo": {
+      "additionalProperties": false,
+      "description": "A React component from one of the projects that visitors can use on the home page.",
+      "properties": {
+        "id": {
+          "enum": [
+            "postcode",
+            "consent",
+            "booking"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "what": {
+          "minLength": 1,
+          "title": "What",
+          "type": "string"
+        },
+        "uses": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Uses",
+          "type": "array"
+        },
+        "receipt": {
+          "$ref": "#/$defs/Receipt"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "what",
+        "uses",
+        "receipt"
+      ],
+      "title": "ReactDemo",
+      "type": "object"
+    },
     "Receipt": {
       "additionalProperties": false,
       "description": "Where the proof of a claim lives. `url` is null when the code is private.",
@@ -392,6 +438,17 @@
     "toolbox": {
       "$ref": "#/$defs/SectionIntro"
     },
+    "react": {
+      "$ref": "#/$defs/SectionIntro"
+    },
+    "react_demos": {
+      "items": {
+        "$ref": "#/$defs/ReactDemo"
+      },
+      "minItems": 1,
+      "title": "React Demos",
+      "type": "array"
+    },
     "experience": {
       "$ref": "#/$defs/SectionIntro"
     },
@@ -435,6 +492,8 @@
     "rules",
     "request_flow",
     "toolbox",
+    "react",
+    "react_demos",
     "experience",
     "github",
     "api",

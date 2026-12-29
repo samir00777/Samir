@@ -310,6 +310,16 @@ class RecruiterBrief(ContentModel):
     projects: Annotated[list[Slug], Field(min_length=3, max_length=3)]
 
 
+class ReactDemo(ContentModel):
+    """A React component from one of the projects that visitors can use on the home page."""
+
+    id: Literal["postcode", "consent", "booking"]
+    name: Text
+    what: Text
+    uses: Annotated[list[Text], Field(min_length=1)]
+    receipt: Receipt
+
+
 class Home(ContentModel):
     hero: Hero
     recruiter: RecruiterBrief
@@ -319,6 +329,8 @@ class Home(ContentModel):
     rules: Annotated[list[Rule], Field(min_length=4, max_length=4)]
     request_flow: Architecture
     toolbox: SectionIntro
+    react: SectionIntro
+    react_demos: Annotated[list[ReactDemo], Field(min_length=1)]
     experience: SectionIntro
     github: SectionIntro
     api: SectionIntro

@@ -9,6 +9,7 @@ import { HowIBuild } from "@/components/sections/how-i-build";
 import { LiveApi } from "@/components/sections/live-api";
 import { LiveGitHub } from "@/components/sections/live-github";
 import { ProofStrip } from "@/components/sections/proof-strip";
+import { ReactDemos } from "@/components/sections/react-demos";
 import { SelectedWork } from "@/components/sections/selected-work";
 import { Toolbox } from "@/components/sections/toolbox";
 import { getContent } from "@/lib/content";
@@ -31,6 +32,7 @@ export default function HomePage() {
         <SelectedWork />
         <HowIBuild />
         <Toolbox />
+        <ReactDemos />
         <Experience />
         <LiveGitHub />
         <LiveApi />

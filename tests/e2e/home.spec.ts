@@ -101,3 +101,32 @@ test("every section is laid out soon after the page opens, without scrolling", a
   expect(Math.min(...heights)).toBeGreaterThan(200);
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
+
+test("the React components work", async ({ page }) => {
+  await page.goto("/");
+  const section = page.getByRole("region", { name: "I build the React side too" });
+  await section.getByRole("button", { name: "SW1A 1AA" }).click();
+  await expect(section.getByText("SW1A is covered: Central & West London")).toBeVisible();
+
+  await section.getByRole("tab", { name: "Cookie settings" }).click();
+  await section.getByRole("button", { name: "Reject" }).click();
+  await expect(section.getByText("Saved: necessary on, analytics off.")).toBeVisible();
+
+  await section.getByRole("tab", { name: "Booking form" }).click();
+  await section.getByRole("button", { name: "Check the booking" }).click();
+  await expect(section.getByText("Enter a UK mobile number like 07700 900123.")).toBeVisible();
+  await expect(section.getByLabel("Name")).toBeFocused();
+  await expectNoSidewaysScroll(page);
+});
+
+test("every React component is accessible with its messages", async ({ page }) => {
+  await page.goto("/");
+  const section = page.getByRole("region", { name: "I build the React side too" });
+  await section.getByRole("tab", { name: "Cookie settings" }).click();
+  await section.getByRole("button", { name: "Settings" }).click();
+  await expectAccessible(page);
+  await section.getByRole("tab", { name: "Booking form" }).click();
+  await section.getByRole("button", { name: "Check the booking" }).click();
+  await expect(section.getByText("Choose at least one time.")).toBeVisible();
+  await expectAccessible(page);
+});
